@@ -78,7 +78,7 @@ export default function BusinessPage() {
           <div style={{ position: "absolute", top: -120, right: -80, width: 600, height: 500, borderRadius: "50%", background: "radial-gradient(ellipse,rgba(0,212,170,0.06),transparent 70%)" }} />
           <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(0,212,170,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,0.035) 1px,transparent 1px)", backgroundSize: "52px 52px", maskImage: "radial-gradient(ellipse 90% 80% at 50% 0%,black,transparent)", WebkitMaskImage: "radial-gradient(ellipse 90% 80% at 50% 0%,black,transparent)" }} />
         </div>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
+        <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
           <Reveal><div className="eyebrow" style={{ marginBottom: 16 }}>Business</div></Reveal>
           <Reveal delay={80}>
             <h1 style={{ ...s.display, fontSize: "clamp(2.4rem,5vw,4.8rem)", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.04, marginBottom: 18 }}>
@@ -94,7 +94,7 @@ export default function BusinessPage() {
         </div>
       </section>
 
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 96px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 96px" }}>
 
         {/* ── MACRO INDICATORS ─────────────────────────────────── */}
         <section style={{ paddingBottom: 72 }}>
@@ -102,7 +102,7 @@ export default function BusinessPage() {
             <div className="eyebrow" style={{ marginBottom: 12 }}>Macro</div>
             <h2 style={{ ...s.display, fontSize: "clamp(1.5rem,2.5vw,2rem)", fontWeight: 700, letterSpacing: "-0.03em" }}>Key Economic Indicators</h2>
           </Reveal>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
+          <div className="macro-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
             {INDICATORS.map((ind, i) => (
               <Reveal key={ind.label} delay={i * 50}>
                 <div style={{
@@ -194,7 +194,7 @@ export default function BusinessPage() {
 
         {/* ── EARNINGS + M&A ────────────────────────────────────── */}
         <section style={{ paddingBottom: 72 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }}>
+          <div className="earnings-ma-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }}>
             {/* Earnings */}
             <Reveal>
               <div className="eyebrow" style={{ marginBottom: 12 }}>Earnings Calendar</div>
@@ -248,7 +248,7 @@ export default function BusinessPage() {
               <span style={{ background: "linear-gradient(120deg,#00FFCC,#00D4AA,#4FC3F7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>GDP & growth</span>
             </h2>
           </Reveal>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12 }}>
+          <div className="economy-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12 }}>
             {ECONOMY.map((e, i) => (
               <Reveal key={e.country} delay={i * 50}>
                 <div style={{
