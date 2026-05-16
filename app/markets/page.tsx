@@ -65,7 +65,7 @@ function DataTable({ children, label }: { children: React.ReactNode; label: stri
   );
 }
 
-function TH({ children }: { children: React.ReactNode }) {
+function TH({ children }: { children?: React.ReactNode }) {
   return (
     <th style={{ ...s.mono, fontSize: "0.62rem", fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--bone-3)", padding: "11px 18px", textAlign: "left", borderBottom: "1px solid var(--border)", background: "var(--ink-3)", whiteSpace: "nowrap" }}>
       {children}
