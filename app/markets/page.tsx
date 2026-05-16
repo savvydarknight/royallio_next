@@ -294,61 +294,6 @@ function GlobalTab() {
 }
 
 // ── CRYPTO TAB ────────────────────────────────────────────────────────────────
-function CryptoTab() {
-  return (
-    <div>
-      {/* Hero cards */}
-      <div className="crypto-hero-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 20 }}>
-        {live.crypto.slice(0, 2).map(c => (
-          <div key={c.sym} style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 18, padding: 26 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
-              <span style={{ fontSize: "2.2rem", lineHeight: 1 }}>{c.icon}</span>
-              <div>
-                <div style={{ ...s.display, fontSize: "1.1rem", fontWeight: 700, letterSpacing: "-0.02em" }}>{c.name}</div>
-                <div style={{ ...s.mono, fontSize: "0.72rem", color: "var(--bone-3)" }}>{c.sym}/USD</div>
-              </div>
-              {c.dom && <span style={{ marginLeft: "auto", ...s.mono, fontSize: "0.68rem", fontWeight: 500, padding: "3px 9px", borderRadius: 2, background: "rgba(0,212,170,0.07)", color: "var(--jade)", border: "1px solid rgba(0,212,170,0.15)" }}>Dom. {c.dom}</span>}
-            </div>
-            <div style={{ ...s.display, fontSize: "2.2rem", fontWeight: 700, letterSpacing: "-0.04em", marginBottom: 6 }}>{c.price}</div>
-            <div style={{ ...s.mono, fontSize: "0.86rem", fontWeight: 600, marginBottom: 16, color: c.up ? "var(--jade)" : "var(--crimson,#FF4757)" }}>{c.up ? "▲" : "▼"} {c.pct} (24h)</div>
-            <div style={{ display: "flex", gap: 28, marginBottom: 18 }}>
-              {[["Mkt Cap", c.cap], ["24h Vol", c.vol24]].map(([l, v]) => (
-                <div key={l}>
-                  <div style={{ ...s.mono, fontSize: "0.62rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--bone-3)" }}>{l}</div>
-                  <div style={{ ...s.mono, fontSize: "0.86rem", fontWeight: 600, marginTop: 4 }}>{v}</div>
-                </div>
-              ))}
-            </div>
-            <SparklineSVG up={c.up} width={280} height={56} />
-          </div>
-        ))}
-      </div>
-
-      {/* Grid */}
-      <div className="crypto-small-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 10 }}>
-        {live.crypto.slice(2).map(c => (
-          <div key={c.sym} style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, transition: "border-color 0.2s, transform 0.22s" }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,212,170,0.25)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLElement).style.transform = "none"; }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-              <span style={{ fontSize: "1.35rem" }}>{c.icon}</span>
-              <div>
-                <div style={{ fontSize: "0.84rem", fontWeight: 600 }}>{c.name}</div>
-                <div style={{ ...s.mono, fontSize: "0.67rem", color: "var(--bone-3)" }}>{c.sym}</div>
-              </div>
-              <span style={{ marginLeft: "auto", ...s.mono, fontSize: "0.67rem", fontWeight: 600, padding: "2px 6px", borderRadius: 2, background: c.up ? "rgba(0,212,170,0.1)" : "rgba(255,71,87,0.1)", color: c.up ? "var(--jade)" : "var(--crimson,#FF4757)", border: `1px solid ${c.up ? "rgba(0,212,170,0.2)" : "rgba(255,71,87,0.2)"}` }}>{c.pct}</span>
-            </div>
-            <div style={{ ...s.mono, fontSize: "1rem", fontWeight: 600, marginBottom: 4 }}>{c.price}</div>
-            <div style={{ fontSize: "0.7rem", color: "var(--bone-3)", marginBottom: 10 }}>Cap: {c.cap}</div>
-            <SparklineSVG up={c.up} width={140} height={34} />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ── FOREX TAB ─────────────────────────────────────────────────────────────────
 function ForexTab() {
   const [cat, setCat] = useState("all");
   const CATS = [["all","All"],["major","Majors"],["african","African FX"],["commodity","Commodities"]];
