@@ -380,6 +380,7 @@ body {
   /* Top movers grid: 2-col */
   .movers-grid {
     grid-template-columns: repeat(2, 1fr) !important;
+    overflow-x: auto;
   }
 
   /* Crypto hero cards: 1-col */
