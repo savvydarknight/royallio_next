@@ -65,7 +65,7 @@ function DataTable({ children, label }: { children: React.ReactNode; label: stri
   );
 }
 
-function TH({ children }: { children?: React.ReactNode }) {
+function TH({ children }: { children: React.ReactNode }) {
   return (
     <th style={{ ...s.mono, fontSize: "0.62rem", fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--bone-3)", padding: "11px 18px", textAlign: "left", borderBottom: "1px solid var(--border)", background: "var(--ink-3)", whiteSpace: "nowrap" }}>
       {children}
@@ -136,7 +136,7 @@ function AfricaTab({ query }: { query: string }) {
 
       {/* Top movers */}
       <h2 style={{ ...s.display, fontSize: "1.4rem", fontWeight: 700, letterSpacing: "-0.02em", margin: "48px 0 20px" }}>Top Movers — Africa Today</h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12 }}>
+      <div className="movers-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12 }}>
         {TOP_STOCKS.map((stock, i) => (
           <Reveal key={stock.sym} delay={i * 50}>
             <div style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 14, padding: 18, transition: "border-color 0.2s, transform 0.22s" }}
@@ -202,7 +202,7 @@ function CryptoTab() {
   return (
     <div>
       {/* Hero cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 20 }}>
+      <div className="crypto-hero-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 20 }}>
         {CRYPTO_ASSETS.slice(0, 2).map(c => (
           <div key={c.sym} style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 18, padding: 26 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
@@ -229,7 +229,7 @@ function CryptoTab() {
       </div>
 
       {/* Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 10 }}>
+      <div className="crypto-small-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 10 }}>
         {CRYPTO_ASSETS.slice(2).map(c => (
           <div key={c.sym} style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, transition: "border-color 0.2s, transform 0.22s" }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,212,170,0.25)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; }}
@@ -306,7 +306,7 @@ function ForexTab() {
 function SectorsTab() {
   return (
     <div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 10, marginBottom: 56 }}>
+      <div className="sectors-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 10, marginBottom: 56 }}>
         {SECTORS.map((sec, i) => (
           <Reveal key={sec.name} delay={i * 40}>
             <div style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 14, padding: "18px 16px", textAlign: "center", transition: "border-color 0.2s, transform 0.22s" }}
@@ -328,7 +328,7 @@ function SectorsTab() {
 
       <h2 style={{ ...s.display, fontSize: "1.4rem", fontWeight: 700, letterSpacing: "-0.02em", marginBottom: 8 }}>Market Heatmap</h2>
       <p style={{ ...s.mono, fontSize: "0.72rem", color: "var(--bone-3)", marginBottom: 20 }}>Cell color reflects daily % change · Size proportional to market cap</p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 3, borderRadius: 14, overflow: "hidden" }}>
+      <div className="heatmap-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 3, borderRadius: 14, overflow: "hidden" }}>
         {HEATMAP.map((c, i) => (
           <div key={i} title={`${c.n}: ${c.v} (${c.p})`} style={{
             padding: 14, minHeight: 80,
@@ -369,7 +369,7 @@ export default function MarketsPage() {
           <div style={{ position: "absolute", top: -120, left: -100, width: 600, height: 500, borderRadius: "50%", background: "radial-gradient(ellipse,rgba(0,212,170,0.06),transparent 70%)" }} />
           <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(0,212,170,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,0.035) 1px,transparent 1px)", backgroundSize: "52px 52px", maskImage: "radial-gradient(ellipse 90% 80% at 50% 0%,black,transparent)", WebkitMaskImage: "radial-gradient(ellipse 90% 80% at 50% 0%,black,transparent)" }} />
         </div>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
+        <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
           <Reveal><div className="eyebrow" style={{ marginBottom: 16 }}>Markets</div></Reveal>
           <Reveal delay={80}>
             <h1 style={{ ...s.display, fontSize: "clamp(2.4rem,5vw,4.8rem)", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.04, marginBottom: 18 }}>
@@ -385,7 +385,7 @@ export default function MarketsPage() {
 
           {/* Stats */}
           <Reveal delay={180}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12, maxWidth: 640, marginBottom: 36 }}>
+            <div className="markets-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12, maxWidth: 640, marginBottom: 36 }}>
               {[["30+","Exchanges"],["14K+","Securities"],["0.3s","Latency"],["24/7","Coverage"]].map(([n,l]) => (
                 <div key={l} style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 12, padding: "22px 16px", textAlign: "center" }}>
                   <div style={{ ...s.display, fontSize: "1.9rem", fontWeight: 700, letterSpacing: "-0.04em", background: "linear-gradient(120deg,#00FFCC,#00D4AA,#4FC3F7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", lineHeight: 1, marginBottom: 5 }}>{n}</div>
@@ -397,8 +397,8 @@ export default function MarketsPage() {
 
           {/* Tabs + search */}
           <Reveal delay={220}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-              <div style={{ display: "flex", gap: 3, background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 12, padding: 4, overflowX: "auto", scrollbarWidth: "none" }}>
+            <div className="markets-tabs-row" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+              <div className="markets-tab-bar" style={{ display: "flex", gap: 3, background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 12, padding: 4, overflowX: "auto", scrollbarWidth: "none" }}>
                 {TABS.map(tab => (
                   <button key={tab.id} onClick={() => setActiveTab(tab.id)} style={{
                     padding: "9px 22px", borderRadius: 9, border: "none", cursor: "pointer",
@@ -426,7 +426,7 @@ export default function MarketsPage() {
       </section>
 
       {/* Tab content */}
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 96px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 96px" }}>
         {activeTab === "africa"  && <AfricaTab query={query} />}
         {activeTab === "global"  && <GlobalTab />}
         {activeTab === "crypto"  && <CryptoTab />}
