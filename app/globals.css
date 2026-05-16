@@ -380,16 +380,19 @@ body {
   /* Top movers grid: 2-col */
   .movers-grid {
     grid-template-columns: repeat(2, 1fr) !important;
+    overflow-x: auto !important;
   }
 
   /* Crypto hero cards: 1-col */
   .crypto-hero-grid {
     grid-template-columns: 1fr !important;
+    overflow-x: auto !important;
   }
 
   /* Crypto small cards: 2-col */
   .crypto-small-grid {
     grid-template-columns: repeat(2, 1fr) !important;
+    overflow-x: auto !important;
   }
 
   /* Sectors grid: 2-col */
