@@ -4,16 +4,17 @@ import { useState } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { SparklineSVG } from "@/components/ui/Sparkline";
-import { AI_SIGNALS, TOP_STOCKS } from "@/lib/data";
-import { LivePanel } from "@/components/ui/LivePanel";
+import { AI_SIGNALS } from "@/lib/data";
+import { useLiveData } from "@/lib/useLiveData";
 
 const s = {
   mono:    { fontFamily: "var(--font-mono)" }    as React.CSSProperties,
   display: { fontFamily: "var(--font-clash)" }   as React.CSSProperties,
 };
 
-const SIG_COLORS: Record<string, { bg: string; color: string; border: string; bar: string }> = {
-  BUY:   { bg: "rgba(0,212,170,0.1)",  color: "var(--jade)",          border: "rgba(0,212,170,0.2)",  bar: "var(--jade)"        },
+export default function IntelligencePage() {
+  const live = useLiveData();
+  const [period, setPeriod] = useState("1M");
   SELL:  { bg: "rgba(255,71,87,0.1)",  color: "#FF4757",              border: "rgba(255,71,87,0.2)",  bar: "#FF4757"            },
   HOLD:  { bg: "rgba(255,179,71,0.1)", color: "#FFB347",              border: "rgba(255,179,71,0.2)", bar: "#FFB347"            },
   WATCH: { bg: "rgba(79,195,247,0.1)", color: "#4FC3F7",              border: "rgba(79,195,247,0.2)", bar: "#4FC3F7"            },
@@ -163,7 +164,7 @@ function Screener() {
                   </tr>
                 </thead>
                 <tbody>
-                  {TOP_STOCKS.map(stock => {
+                  {live.stocks.map(stock => {
                     const sig = SIG_MAP[stock.sym] || "HOLD";
                     const c = SIG_COLORS[sig];
                     return (
