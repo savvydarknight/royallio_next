@@ -15,7 +15,7 @@ const s = {
 // ── HERO ──────────────────────────────────────────────────────────────────────
 function Hero() {
   return (
-    <section style={{ minHeight: "100svh", paddingTop: "calc(32px + 68px + 64px)", position: "relative", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+    <section className="hero-section" style={{ minHeight: "100svh", paddingTop: "calc(32px + 68px + 64px)", position: "relative", overflow: "hidden", display: "flex", flexDirection: "column" }}>
       {/* Background */}
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <div style={{
@@ -53,8 +53,8 @@ function Hero() {
         </svg>
       </div>
 
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", width: "100%", position: "relative", zIndex: 1 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 52, alignItems: "center" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", width: "100%", position: "relative", zIndex: 1 }}>
+        <div className="hero-grid" style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 52, alignItems: "center" }}>
           {/* Left */}
           <div style={{ paddingBottom: 48 }}>
             <div style={{
@@ -96,7 +96,7 @@ function Hero() {
               Bloomberg-grade intelligence built for Africa and the world. Real-time data from 30+ exchanges, AI-powered signals, and deep local market integration — in your language.
             </p>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginBottom: 36, animation: "fadein 0.8s ease 0.24s both" }}>
+            <div className="hero-cta-row" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginBottom: 36, animation: "fadein 0.8s ease 0.24s both" }}>
               <Link href="#" style={{
                 display: "inline-flex", alignItems: "center", gap: 8,
                 padding: "14px 32px", borderRadius: 7,
@@ -139,7 +139,7 @@ function Hero() {
           </div>
 
           {/* Right — Live Panel */}
-          <div style={{ animation: "fadein 0.9s ease 0.38s both" }}>
+          <div className="hero-live-panel" style={{ animation: "fadein 0.9s ease 0.38s both" }}>
             <LivePanel />
           </div>
         </div>
@@ -147,7 +147,7 @@ function Hero() {
 
       {/* Feature strip */}
       <div style={{ borderTop: "1px solid var(--border)", marginTop: 52, position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+        <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
           <div style={{ display: "flex", overflowX: "auto", scrollbarWidth: "none" }}>
             {[
               { icon: "🌍", text: "30+ African & Global Exchanges" },
@@ -177,8 +177,8 @@ function Hero() {
 function Stats() {
   return (
     <div style={{ background: "var(--ink-2)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+        <div className="stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)" }}>
           {[
             { n: "30+",  l: "Exchanges" },
             { n: "2.4M+",l: "Active Investors" },
@@ -217,7 +217,7 @@ function Stats() {
 function AfricanMarkets() {
   return (
     <section style={{ padding: "96px 0" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <Reveal>
           <div style={{ marginBottom: 56 }}>
             <div className="eyebrow" style={{ marginBottom: 16 }}>African Markets</div>
@@ -231,7 +231,7 @@ function AfricanMarkets() {
           </div>
         </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+        <div className="markets-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
           {AFRICAN_MARKETS.slice(0, 6).map((m, i) => (
             <Reveal key={m.id} delay={i * 70}>
               <Link href="/markets" style={{
@@ -325,7 +325,7 @@ const FEATURES = [
 function Features() {
   return (
     <section style={{ padding: "96px 0", background: "var(--ink-2)" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <Reveal style={{ textAlign: "center", marginBottom: 56 }}>
           <div className="eyebrow" style={{ justifyContent: "center", marginBottom: 16 }}>Intelligence Platform</div>
           <h2 style={{ fontFamily: "var(--font-clash)", fontSize: "clamp(1.8rem,3.5vw,3rem)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.08, marginBottom: 16 }}>
@@ -337,7 +337,7 @@ function Features() {
           </p>
         </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+        <div className="features-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 60}>
               <Link href={f.href} style={{
@@ -396,7 +396,7 @@ const SIG_COLORS: Record<string, { bg: string; color: string; border: string; to
 function Signals() {
   return (
     <section style={{ padding: "96px 0", background: "var(--ink-2)" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <Reveal style={{ textAlign: "center", marginBottom: 56 }}>
           <div className="eyebrow" style={{ justifyContent: "center", marginBottom: 16 }}>AI Signals</div>
           <h2 style={{ fontFamily: "var(--font-clash)", fontSize: "clamp(1.8rem,3.5vw,3rem)", fontWeight: 700, letterSpacing: "-0.03em" }}>
@@ -404,7 +404,7 @@ function Signals() {
           </h2>
         </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+        <div className="signals-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
           {AI_SIGNALS.map((sig, i) => {
             const c = SIG_COLORS[sig.signal];
             return (
@@ -457,7 +457,7 @@ function Signals() {
 function NewsPreview() {
   return (
     <section style={{ padding: "96px 0" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <Reveal style={{ marginBottom: 56 }}>
           <div className="eyebrow" style={{ marginBottom: 16 }}>News & Analysis</div>
           <h2 style={{ fontFamily: "var(--font-clash)", fontSize: "clamp(1.8rem,3.5vw,3rem)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.08 }}>
@@ -466,7 +466,7 @@ function NewsPreview() {
           </h2>
         </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
+        <div className="news-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
           {/* Featured */}
           <Reveal>
             <Link href="/news" style={{
@@ -563,14 +563,14 @@ function Testimonials() {
   ];
   return (
     <section style={{ padding: "96px 0" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <Reveal style={{ textAlign: "center", marginBottom: 56 }}>
           <div className="eyebrow" style={{ justifyContent: "center", marginBottom: 16 }}>Trusted By</div>
           <h2 style={{ fontFamily: "var(--font-clash)", fontSize: "clamp(1.8rem,3.5vw,3rem)", fontWeight: 700, letterSpacing: "-0.03em" }}>
             Investors across <span style={{ background: "linear-gradient(120deg,#00FFCC,#00D4AA,#4FC3F7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>the continent</span>
           </h2>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14 }}>
+        <div className="testi-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14 }}>
           {TESTIS.map((t, i) => (
             <Reveal key={t.name} delay={i * 70}>
               <div style={{
@@ -605,9 +605,9 @@ function Testimonials() {
 function CTA() {
   return (
     <section style={{ padding: "96px 0", background: "var(--ink-2)" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <Reveal>
-          <div style={{
+          <div className="cta-card" style={{
             background: "var(--ink-3)", border: "1px solid rgba(0,212,170,0.18)",
             borderRadius: 24, padding: "72px 52px", textAlign: "center",
             position: "relative", overflow: "hidden",
@@ -622,7 +622,7 @@ function CTA() {
             <p style={{ fontSize: "1.05rem", color: "var(--bone-2)", lineHeight: 1.75, maxWidth: 500, margin: "0 auto" }}>
               Join 2.4 million investors already using Royallio to navigate global and African markets.
             </p>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 13, flexWrap: "wrap", marginTop: 32 }}>
+            <div className="cta-buttons" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 13, flexWrap: "wrap", marginTop: 32 }}>
               <Link href="#" style={{
                 display: "inline-flex", alignItems: "center", gap: 8,
                 padding: "14px 32px", borderRadius: 7,
