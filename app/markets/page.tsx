@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { SparklineSVG } from "@/components/ui/Sparkline";
-import { AFRICAN_MARKETS, GLOBAL_MARKETS, CRYPTO_ASSETS, FOREX_PAIRS, TOP_STOCKS, SECTORS } from "@/lib/data";
+import { SECTORS } from "@/lib/data";
+import { useLiveData } from "@/lib/useLiveData";
 
 const s = {
   mono:    { fontFamily: "var(--font-mono)" }    as React.CSSProperties,
@@ -28,13 +29,11 @@ const HEATMAP = [
   { n:"NPN",   v:"R3142", p:"+2.1%", h:2  },
   { n:"META",  v:"$478",  p:"+1.8%", h:2  },
   { n:"AMZN",  v:"$178",  p:"-0.3%", h:0  },
-  { n:"TSLA",  v:"$172",  p:"-2.3%", h:-2 },
-  { n:"GTCO",  v:"₦45",   p:"-1.2%", h:-1 },
-  { n:"AGL",   v:"R452",  p:"-0.7%", h:-1 },
-  { n:"COMI",  v:"EGP68", p:"+1.9%", h:2  },
-  { n:"JPM",   v:"$188",  p:"+1.2%", h:1  },
-  { n:"SHELL", v:"£26",   p:"+0.5%", h:1  },
-  { n:"KCB",   v:"KES42", p:"+1.9%", h:2  },
+];
+
+export default function MarketsPage() {
+  const live = useLiveData();
+  const [tab, setTab] = useState("africa");
   { n:"JNJ",   v:"$152",  p:"-0.8%", h:-1 },
   { n:"SAP",   v:"€187",  p:"+1.0%", h:1  },
   { n:"XOM",   v:"$115",  p:"-0.5%", h:-1 },
@@ -91,7 +90,7 @@ function TD({ children, mono, up, down, dim, center }: { children: React.ReactNo
 
 // ── AFRICA TAB ────────────────────────────────────────────────────────────────
 function AfricaTab({ query }: { query: string }) {
-  const filtered = AFRICAN_MARKETS.filter(m =>
+  const filtered = live.africanMarkets.filter(m =>
     !query || [m.exch, m.name, m.city, m.country].some(f => f.toLowerCase().includes(query.toLowerCase()))
   );
   return (
@@ -137,7 +136,7 @@ function AfricaTab({ query }: { query: string }) {
       {/* Top movers */}
       <h2 style={{ ...s.display, fontSize: "1.4rem", fontWeight: 700, letterSpacing: "-0.02em", margin: "48px 0 20px" }}>Top Movers — Africa Today</h2>
       <div className="movers-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12 }}>
-        {TOP_STOCKS.map((stock, i) => (
+        {live.stocks.map((stock, i) => (
           <Reveal key={stock.sym} delay={i * 50}>
             <div style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 14, padding: 18, transition: "border-color 0.2s, transform 0.22s" }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,212,170,0.25)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; }}
@@ -175,7 +174,7 @@ function GlobalTab() {
         <tr><TH></TH><TH>Index</TH><TH>Country</TH><TH>Value</TH><TH>Change</TH><TH>%</TH><TH>Volume</TH><TH>Trend</TH><TH>Status</TH></tr>
       </thead>
       <tbody>
-        {GLOBAL_MARKETS.map(m => (
+        {live.indices.map(m => (
           <tr key={m.id} style={{ cursor: "pointer", transition: "background 0.12s" }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"}
             onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
@@ -203,7 +202,7 @@ function CryptoTab() {
     <div>
       {/* Hero cards */}
       <div className="crypto-hero-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 20 }}>
-        {CRYPTO_ASSETS.slice(0, 2).map(c => (
+        {live.crypto.slice(0, 2).map(c => (
           <div key={c.sym} style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 18, padding: 26 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
               <span style={{ fontSize: "2.2rem", lineHeight: 1 }}>{c.icon}</span>
@@ -230,7 +229,7 @@ function CryptoTab() {
 
       {/* Grid */}
       <div className="crypto-small-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 10 }}>
-        {CRYPTO_ASSETS.slice(2).map(c => (
+        {live.crypto.slice(2).map(c => (
           <div key={c.sym} style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, transition: "border-color 0.2s, transform 0.22s" }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,212,170,0.25)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; }}
             onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLElement).style.transform = "none"; }}>
@@ -256,7 +255,7 @@ function CryptoTab() {
 function ForexTab() {
   const [cat, setCat] = useState("all");
   const CATS = [["all","All"],["major","Majors"],["african","African FX"],["commodity","Commodities"]];
-  const filtered = cat === "all" ? FOREX_PAIRS : FOREX_PAIRS.filter(p => p.cat === cat);
+  const filtered = cat === "all" ? live.forex : live.forex.filter(p => p.cat === cat);
   const catColors: Record<string,string> = { major: "#4FC3F7", african: "#00D4AA", commodity: "#FFB347" };
 
   return (
