@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { LivePanel } from "@/components/ui/LivePanel";
 import { Reveal } from "@/components/ui/Reveal";
