@@ -75,10 +75,10 @@ export function Footer() {
         background: "linear-gradient(90deg, transparent, var(--jade), transparent)",
       }} />
 
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
 
         {/* Newsletter */}
-        <div style={{
+        <div className="footer-newsletter" style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
           gap: 28, padding: "36px 44px",
           background: "var(--ink-3)", border: "1px solid var(--border)",
@@ -90,7 +90,7 @@ export function Footer() {
             </h3>
             <p style={{ fontSize: "0.86rem", color: "var(--bone-2)" }}>Daily intelligence briefing, before the opening bell.</p>
           </div>
-          <div style={{ display: "flex", gap: 9, flexShrink: 0 }}>
+          <div className="footer-newsletter-input-row" style={{ display: "flex", gap: 9, flexShrink: 0 }}>
             <input
               type="email"
               value={email}
@@ -140,9 +140,9 @@ export function Footer() {
         </div>
 
         {/* Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr", gap: 44, marginBottom: 44 }}>
+        <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr", gap: 44, marginBottom: 44 }}>
           {/* Brand */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div className="footer-brand" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <LogoMark size={28} />
               <span style={{ ...s.display, fontSize: "1.3rem", fontWeight: 700, letterSpacing: "-0.03em", color: "var(--bone)" }}>Royallio</span>
@@ -220,11 +220,11 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "17px 0", borderTop: "1px solid var(--border)", flexWrap: "wrap", gap: 11 }}>
+        <div className="footer-bottom" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "17px 0", borderTop: "1px solid var(--border)", flexWrap: "wrap", gap: 11 }}>
           <p style={{ fontSize: "0.76rem", color: "var(--bone-3)" }}>
             © {year} <strong style={{ color: "var(--bone-2)", fontWeight: 600 }}>Royallio AG</strong>. All rights reserved. royallio.com
           </p>
-          <nav style={{ display: "flex", gap: 18 }} aria-label="Legal">
+          <nav className="footer-legal-nav" style={{ display: "flex", gap: 18 }} aria-label="Legal">
             {["Privacy Policy", "Terms of Service", "Cookies", "Disclaimers"].map((l) => (
               <Link key={l} href="#" style={{ fontSize: "0.74rem", color: "var(--bone-3)", textDecoration: "none", transition: "color 0.15s" }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--jade)"; }}
