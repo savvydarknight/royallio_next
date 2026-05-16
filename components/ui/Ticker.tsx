@@ -1,8 +1,10 @@
 "use client";
 
-import { TICKER_ITEMS } from "@/lib/data";
+import { useLiveData, buildTickerItems } from "@/lib/useLiveData";
 
 export function Ticker() {
+  const live = useLiveData();
+  const TICKER_ITEMS = buildTickerItems(live.crypto, live.stocks, live.indices);
   const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS];
 
   return (
