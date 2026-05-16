@@ -4,7 +4,8 @@ import Link from "next/link";
 import { LivePanel } from "@/components/ui/LivePanel";
 import { Reveal } from "@/components/ui/Reveal";
 import { SparklineSVG } from "@/components/ui/Sparkline";
-import { AFRICAN_MARKETS, AI_SIGNALS, NEWS_ITEMS } from "@/lib/data";
+import { AI_SIGNALS, NEWS_ITEMS } from "@/lib/data";
+import { useLiveData } from "@/lib/useLiveData";
 
 const s = {
   mono:    { fontFamily: "var(--font-mono)" }    as React.CSSProperties,
@@ -232,7 +233,7 @@ function AfricanMarkets() {
         </Reveal>
 
         <div className="markets-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
-          {AFRICAN_MARKETS.slice(0, 6).map((m, i) => (
+          {live.africanMarkets.slice(0, 6).map((m, i) => (
             <Reveal key={m.id} delay={i * 70}>
               <Link href="/markets" style={{
                 display: "block", textDecoration: "none",
@@ -653,6 +654,7 @@ function CTA() {
 
 // ── PAGE ──────────────────────────────────────────────────────────────────────
 export default function HomePage() {
+  const live = useLiveData();
   return (
     <>
       <Hero />
