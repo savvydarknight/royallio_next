@@ -347,3 +347,159 @@ body {
   .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .footer-grid { grid-template-columns: 1fr 1fr !important; }
 }
+
+/* ── INNER-PAGE MOBILE FIXES ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* All page hero containers */
+  .page-container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* ── MARKETS PAGE ── */
+
+  /* Hero stats: 2x2 grid */
+  .markets-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    max-width: 100% !important;
+  }
+
+  /* Tabs + search: stack vertically */
+  .markets-tabs-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .markets-tab-bar {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .markets-search-box { width: 100% !important; }
+  .markets-search-box input { width: 100% !important; }
+
+  /* Top movers grid: 2-col */
+  .movers-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Crypto hero cards: 1-col */
+  .crypto-hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Crypto small cards: 2-col */
+  .crypto-small-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Sectors grid: 2-col */
+  .sectors-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Heatmap: 3-col on mobile */
+  .heatmap-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  /* ── INTELLIGENCE PAGE ── */
+
+  /* AI Signals: stack left/right */
+  .ai-signals-grid {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+  }
+
+  /* Screener filters: wrap nicely */
+  .screener-filters {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .screener-filters > div { width: 100% !important; }
+  .screener-filters select { width: 100% !important; }
+
+  /* Portfolio: stack main + risk */
+  .portfolio-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Period buttons: allow wrap */
+  .period-btns {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+
+  /* Research reports: 1-col */
+  .research-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Plans: 1-col */
+  .plans-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 440px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Intelligence hero CTA row */
+  .intel-cta-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .intel-cta-row a { text-align: center; justify-content: center !important; }
+
+  /* ── NEWS PAGE ── */
+
+  /* Featured story: stack image + text */
+  .news-featured {
+    grid-template-columns: 1fr !important;
+  }
+  .news-featured > div:first-child { min-height: 200px !important; }
+
+  /* Main grid: remove sidebar on mobile */
+  .news-main-grid {
+    grid-template-columns: 1fr !important;
+  }
+  /* Hide sidebar on mobile, show below */
+  .news-sidebar { display: none !important; }
+
+  /* Filter row: stack category + region */
+  .news-filters-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  /* Article list: tighten thumbnail */
+  .news-article-thumb {
+    width: 80px !important;
+    height: 56px !important;
+  }
+
+  /* ── BUSINESS PAGE ── */
+
+  /* Macro indicators: 1-col on mobile */
+  .macro-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Earnings + M&A side by side: stack */
+  .earnings-ma-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* Economy grid: 2-col */
+  .economy-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+}
+
+@media (max-width: 480px) {
+  /* Economy + movers: 1-col on very small screens */
+  .economy-grid  { grid-template-columns: 1fr !important; }
+  .movers-grid   { grid-template-columns: 1fr !important; }
+  .crypto-small-grid { grid-template-columns: 1fr !important; }
+  .heatmap-grid  { grid-template-columns: repeat(2, 1fr) !important; }
+}
