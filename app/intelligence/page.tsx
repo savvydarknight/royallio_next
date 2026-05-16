@@ -34,8 +34,8 @@ function SectionHead({ eyebrow, title, sub, center }: { eyebrow: string; title: 
 function AISignalEngine() {
   return (
     <section id="signals" style={{ padding: "96px 0" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 460px", gap: 72, alignItems: "start" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+        <div className="ai-signals-grid" style={{ display: "grid", gridTemplateColumns: "1fr 460px", gap: 72, alignItems: "start" }}>
           {/* Left */}
           <div>
             <Reveal>
@@ -123,12 +123,12 @@ function Screener() {
 
   return (
     <section id="screener" style={{ padding: "96px 0", background: "var(--ink-2)" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <SectionHead center eyebrow="Stock Screener" title={<>Find your next investment<br /><span style={{ background: "linear-gradient(120deg,#00FFCC,#00D4AA,#4FC3F7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>in 14,000+ securities</span></>} />
         <Reveal>
           <div style={{ background: "var(--ink-3)", border: "1px solid var(--border)", borderRadius: 18, overflow: "hidden" }}>
             {/* Filters */}
-            <div style={{ padding: "22px 26px", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "flex-end", gap: 14, flexWrap: "wrap" }}>
+            <div className="screener-filters" style={{ padding: "22px 26px", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "flex-end", gap: 14, flexWrap: "wrap" }}>
               {[
                 { label: "Exchange", opts: ["All Africa","NSE","JSE","EGX","NGX","GSE"] },
                 { label: "Sector",   opts: ["All Sectors","Banking","Telecoms","Technology","Mining"] },
@@ -203,11 +203,11 @@ function Portfolio() {
 
   return (
     <section id="portfolio" style={{ padding: "96px 0" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <SectionHead center eyebrow="Portfolio Analytics" title={<>Your portfolio,<br /><span style={{ background: "linear-gradient(120deg,#00FFCC,#00D4AA,#4FC3F7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>intelligently managed</span></>} />
 
         <Reveal>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 300px", gap: 20 }}>
+          <div className="portfolio-grid" style={{ display: "grid", gridTemplateColumns: "1fr 300px", gap: 20 }}>
             {/* Main card */}
             <div style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 20, padding: 28, overflow: "hidden" }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 24, flexWrap: "wrap", gap: 14 }}>
@@ -318,9 +318,9 @@ function Research() {
 
   return (
     <section id="research" style={{ padding: "96px 0", background: "var(--ink-2)" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <SectionHead center eyebrow="Research Hub" title={<>Institutional-grade research,<br /><span style={{ background: "linear-gradient(120deg,#00FFCC,#00D4AA,#4FC3F7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>accessible to all</span></>} />
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14 }}>
+        <div className="research-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14 }}>
           {REPORTS.map((r, i) => (
             <Reveal key={r.title} delay={i * 60}>
               <div style={{ background: "var(--ink-3)", border: "1px solid var(--border)", borderRadius: 16, padding: 24, display: "flex", flexDirection: "column", transition: "border-color 0.2s, transform 0.22s" }}
@@ -356,10 +356,10 @@ function Plans() {
 
   return (
     <section id="plans" style={{ padding: "96px 0" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
         <SectionHead center eyebrow="Plans" title={<>Intelligence for every investor,<br /><span style={{ background: "linear-gradient(120deg,#00FFCC,#00D4AA,#4FC3F7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>at every level</span></>} />
         <Reveal>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18, alignItems: "start" }}>
+          <div className="plans-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18, alignItems: "start" }}>
             {PLANS.map(plan => (
               <div key={plan.tier} style={{
                 background: plan.featured ? "var(--ink-3)" : "var(--ink-2)",
@@ -432,7 +432,7 @@ export default function IntelligencePage() {
             </p>
           </Reveal>
           <Reveal delay={180}>
-            <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+            <div className="intel-cta-row" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <Link href="#signals" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", borderRadius: 8, background: "var(--jade)", color: "#03100A", ...s.display, fontSize: "0.95rem", fontWeight: 700, textDecoration: "none", boxShadow: "0 4px 20px rgba(0,212,170,0.28)" }}>Start Free Trial</Link>
               <Link href="#signals" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", borderRadius: 8, background: "transparent", color: "var(--bone)", border: "1px solid var(--border-2)", ...s.display, fontSize: "0.95rem", fontWeight: 600, textDecoration: "none" }}>See AI Signals →</Link>
             </div>
