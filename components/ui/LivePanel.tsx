@@ -2,34 +2,32 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useLiveData } from "@/lib/useLiveData";
 
 interface MarketRow {
   id: string;
   flag: string;
   name: string;
   sub: string;
-  base: number;
-  noise: number;
-  prev: number;
 }
 
 const PANEL_MARKETS: MarketRow[] = [
-  { id: "NSE",  flag: "🇰🇪", name: "NSE 20",      sub: "Nairobi",       base: 1842.34,  noise: 3.5,  prev: 1830.12 },
-  { id: "JSE",  flag: "🇿🇦", name: "JSE Top 40",  sub: "Johannesburg",  base: 78432.50, noise: 140,  prev: 78100.2 },
-  { id: "EGX",  flag: "🇪🇬", name: "EGX 30",      sub: "Cairo",         base: 24817.60, noise: 50,   prev: 24650   },
-  { id: "NGX",  flag: "🇳🇬", name: "NGX All",     sub: "Lagos",         base: 97234.80, noise: 90,   prev: 96800   },
-  { id: "BTC",  flag: "₿",   name: "Bitcoin",     sub: "BTC/USD",       base: 67420.00, noise: 300,  prev: 66190   },
-  { id: "GOLD", flag: "🥇",  name: "Gold Spot",   sub: "XAU/USD",       base: 2312.40,  noise: 5.2,  prev: 2303.8  },
+  { id: "NSE",  flag: "🇰🇪", name: "NSE 20",      sub: "Nairobi" },
+  { id: "JSE",  flag: "🇿🇦", name: "JSE Top 40",  sub: "Johannesburg" },
+  { id: "EGX",  flag: "🇪🇬", name: "EGX 30",      sub: "Cairo" },
+  { id: "NGX",  flag: "🇳🇬", name: "NGX All",     sub: "Lagos" },
+  { id: "BTC",  flag: "₿",   name: "Bitcoin",     sub: "BTC/USD" },
+  { id: "GOLD", flag: "🥇",  name: "Gold Spot",   sub: "XAU/USD" },
 ];
 
 const AI_LINES = [
-  ['› <span style="color:var(--jade);font-weight:600">NSE:SCOM</span> — bullish breakout, RSI 68'],
-  ['› <span style="color:var(--amber,#FFB347);font-weight:600">BRENT</span> — resistance at $84.20, monitor closely'],
-  ['› <span style="color:var(--jade);font-weight:600">NGX:GTCO</span> — earnings beat +12%, strong signal'],
-  ['› Portfolio risk score: <span style="color:var(--jade);font-weight:600">LOW</span> (28/100)'],
+  ['› <span style="color:var(--jade);font-weight:600\">NSE:SCOM</span> — bullish breakout, RSI 68'],
+  ['› <span style="color:var(--amber,#FFB347);font-weight:600\">BRENT</span> — resistance at $84.20, monitor closely'],
+  ['› <span style="color:var(--jade);font-weight:600\">NGX:GTCO</span> — earnings beat +12%, strong signal'],
+  ['› Portfolio risk score: <span style="color:var(--jade);font-weight:600\">LOW</span> (28/100)'],
   ['› EM equities: positive macro outlook for Q2/Q3'],
-  ['› <span style="color:var(--jade);font-weight:600">JSE:MTN</span> — support bounce + momentum confirmed'],
-  ['› <span style="color:var(--amber,#FFB347);font-weight:600">XAU/USD</span> — approaching $2,350 resistance zone'],
+  ['› <span style="color:var(--jade);font-weight:600\">JSE:MTN</span> — support bounce + momentum confirmed'],
+  ['› <span style="color:var(--amber,#FFB347);font-weight:600\">XAU/USD</span> — approaching $2,350 resistance zone'],
 ];
 
 function fmt(n: number): string {
@@ -38,10 +36,11 @@ function fmt(n: number): string {
 }
 
 export function LivePanel() {
+  const live = useLiveData();
   const [values, setValues] = useState<Record<string, { val: number; pct: number; up: boolean }>>(() => {
     const init: Record<string, { val: number; pct: number; up: boolean }> = {};
     PANEL_MARKETS.forEach((m) => {
-      init[m.id] = { val: m.base, pct: 0.67, up: true };
+      init[m.id] = { val: 0, pct: 0, up: true };
     });
     return init;
   });
@@ -50,19 +49,36 @@ export function LivePanel() {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const aiRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Update values from live data
   useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      setValues((prev) => {
-        const next = { ...prev };
-        PANEL_MARKETS.forEach((m) => {
-          const v = m.base + (Math.random() - 0.48) * m.noise;
-          const pct = ((v - m.prev) / m.prev) * 100;
-          next[m.id] = { val: v, pct: Math.abs(pct), up: pct >= 0 };
-        });
-        return next;
-      });
-    }, 2800);
+    const next: Record<string, { val: number; pct: number; up: boolean }> = {};
 
+    // NSE, JSE, EGX, NGX from indices
+    live.indices.forEach((idx) => {
+      if (idx.id === "NSE") next.NSE = { val: idx.val, pct: idx.pct, up: idx.up };
+      if (idx.id === "JSE") next.JSE = { val: idx.val, pct: idx.pct, up: idx.up };
+      if (idx.id === "EGX") next.EGX = { val: idx.val, pct: idx.pct, up: idx.up };
+      if (idx.id === "NGX") next.NGX = { val: idx.val, pct: idx.pct, up: idx.up };
+    });
+
+    // BTC from crypto
+    live.crypto.forEach((c) => {
+      if (c.sym === "BTC") next.BTC = { val: c.pnum, pct: parseFloat(c.pct), up: c.up };
+    });
+
+    // GOLD from forex (XAU/USD)
+    live.forex.forEach((f) => {
+      if (f.pair === "XAU/USD") {
+        const bid = parseFloat(f.bid);
+        next.GOLD = { val: bid, pct: parseFloat(f.pct), up: f.up };
+      }
+    });
+
+    setValues(next);
+  }, [live]);
+
+  // AI line rotation
+  useEffect(() => {
     const cycleAI = () => {
       setAiLine((i) => (i + 1) % AI_LINES.length);
       aiRef.current = setTimeout(cycleAI, 3400);
@@ -70,7 +86,6 @@ export function LivePanel() {
     aiRef.current = setTimeout(cycleAI, 3400);
 
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
       if (aiRef.current) clearTimeout(aiRef.current);
     };
   }, []);
@@ -104,7 +119,7 @@ export function LivePanel() {
 
       {/* Market rows */}
       {PANEL_MARKETS.map((m) => {
-        const data = values[m.id];
+        const data = values[m.id] || { val: 0, pct: 0, up: true };
         return (
           <div key={m.id} style={{
             display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -128,7 +143,7 @@ export function LivePanel() {
                 {fmt(data.val)}
               </div>
               <div style={{ ...s.mono, fontSize: "0.7rem", fontWeight: 600, color: data.up ? "var(--jade)" : "var(--crimson,#FF4757)", transition: "color 0.3s" }}>
-                {data.up ? "▲" : "▼"} {data.pct.toFixed(2)}%
+                {data.up ? "▲" : "▼"} {Math.abs(data.pct).toFixed(2)}%
               </div>
             </div>
           </div>
