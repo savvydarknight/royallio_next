@@ -57,7 +57,7 @@ export default function NewsPage() {
           <div style={{ position: "absolute", top: -120, left: -80, width: 600, height: 500, borderRadius: "50%", background: "radial-gradient(ellipse,rgba(0,212,170,0.06),transparent 70%)" }} />
           <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(0,212,170,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,0.035) 1px,transparent 1px)", backgroundSize: "52px 52px", maskImage: "radial-gradient(ellipse 90% 80% at 50% 0%,black,transparent)", WebkitMaskImage: "radial-gradient(ellipse 90% 80% at 50% 0%,black,transparent)" }} />
         </div>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
+        <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
           <Reveal><div className="eyebrow" style={{ marginBottom: 16 }}>News & Analysis</div></Reveal>
           <Reveal delay={80}>
             <h1 style={{ ...s.display, fontSize: "clamp(2.4rem,5vw,4.8rem)", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.04, marginBottom: 18 }}>
@@ -73,10 +73,10 @@ export default function NewsPage() {
         </div>
       </section>
 
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 96px" }}>
+      <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 96px" }}>
         {/* Filters */}
         <Reveal>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap", padding: "24px 0 32px" }}>
+          <div className="news-filters-row" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap", padding: "24px 0 32px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
               <span style={{ ...s.mono, fontSize: "0.65rem", fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--bone-3)", whiteSpace: "nowrap" }}>Category</span>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -103,7 +103,7 @@ export default function NewsPage() {
 
         {/* Featured story */}
         <Reveal>
-          <Link href="#" style={{
+          <Link href="#" className="news-featured" style={{
             display: "grid", gridTemplateColumns: "1fr 1fr",
             background: "var(--ink-2)", border: "1px solid var(--border)",
             borderRadius: 20, overflow: "hidden", marginBottom: 48,
@@ -133,7 +133,7 @@ export default function NewsPage() {
         </Reveal>
 
         {/* Main grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 320px", gap: 40 }}>
+        <div className="news-main-grid" style={{ display: "grid", gridTemplateColumns: "1fr 320px", gap: 40 }}>
           {/* Articles */}
           <div>
             <div style={{ ...s.display, fontSize: "1rem", fontWeight: 700, marginBottom: 20, paddingBottom: 12, borderBottom: "1px solid var(--border)" }}>
@@ -168,7 +168,7 @@ export default function NewsPage() {
           </div>
 
           {/* Sidebar */}
-          <aside style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <aside className="news-sidebar" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             {/* Markets now */}
             <div style={{ background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
               <div style={{ ...s.display, fontSize: "0.88rem", fontWeight: 700, marginBottom: 16 }}>Markets Now</div>
