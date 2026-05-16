@@ -247,3 +247,103 @@ body {
   height: 1px;
   background: var(--border);
 }
+
+/* ── MOBILE RESPONSIVE ─────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Global section padding */
+  section { padding-left: 0 !important; padding-right: 0 !important; }
+
+  /* Inner containers: tighten horizontal padding */
+  .mobile-px { padding-left: 20px !important; padding-right: 20px !important; }
+
+  /* Hero: stack vertically, tighten top pad */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .hero-live-panel { display: none !important; }
+  .hero-section {
+    padding-top: calc(32px + 68px + 36px) !important;
+    min-height: unset !important;
+  }
+  .hero-h1 { font-size: clamp(2.6rem, 11vw, 3.6rem) !important; }
+  .hero-cta-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .hero-cta-row a { text-align: center; justify-content: center !important; }
+
+  /* Feature strip: horizontal scroll, no wrap */
+  .feature-strip { flex-wrap: nowrap !important; overflow-x: auto; }
+
+  /* Stats: 2-col on mobile */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .stats-grid > div { border-right: none !important; border-bottom: 1px solid var(--border); }
+
+  /* Markets grid: 1-col */
+  .markets-grid { grid-template-columns: 1fr !important; }
+
+  /* Features grid: 1-col */
+  .features-grid { grid-template-columns: 1fr !important; }
+
+  /* Signals grid: 1-col */
+  .signals-grid { grid-template-columns: 1fr !important; }
+
+  /* News: stack featured + list */
+  .news-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Testimonials: 1-col */
+  .testi-grid { grid-template-columns: 1fr !important; }
+
+  /* CTA card: tighter padding */
+  .cta-card { padding: 40px 22px !important; }
+  .cta-buttons {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .cta-buttons a { justify-content: center !important; text-align: center; }
+
+  /* Footer newsletter: stack */
+  .footer-newsletter {
+    flex-direction: column !important;
+    padding: 28px 20px !important;
+    margin: 32px 0 28px !important;
+    border-radius: 14px !important;
+  }
+  .footer-newsletter-input-row {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .footer-newsletter-input-row input { width: 100% !important; }
+  .footer-newsletter-input-row button { width: 100% !important; }
+
+  /* Footer link grid: 2-col */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 28px !important;
+  }
+  .footer-brand { grid-column: 1 / -1 !important; }
+
+  /* Footer bottom bar: stack */
+  .footer-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .footer-legal-nav { flex-wrap: wrap !important; gap: 12px 16px !important; }
+
+  /* General container padding on mobile */
+  [style*="padding: \"0 40px\""] { padding: 0 20px !important; }
+}
+
+@media (max-width: 480px) {
+  /* Stats: full-width single col on very small screens */
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; }
+}
