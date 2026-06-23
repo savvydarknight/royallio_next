@@ -216,6 +216,7 @@ function Stats() {
 
 // ── AFRICAN MARKETS ───────────────────────────────────────────────────────────
 function AfricanMarkets() {
+  const live = useLiveData();
   return (
     <section style={{ padding: "96px 0" }}>
       <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
