@@ -73,9 +73,7 @@ export function Nav() {
         style={{
           top: "32px",
           height: "68px",
-          background: scrolled ? "rgba(4,8,15,0.92)" : "transparent",
-          backdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
+          background: scrolled ? "rgba(4,8,15,0.96)" : "transparent",
           borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
         }}
       >
