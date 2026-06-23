@@ -12,9 +12,8 @@ const s = {
   display: { fontFamily: "var(--font-clash)" }   as React.CSSProperties,
 };
 
-export default function IntelligencePage() {
-  const live = useLiveData();
-  const [period, setPeriod] = useState("1M");
+const SIG_COLORS: Record<string, { bg: string; color: string; border: string; bar: string }> = {
+  BUY:   { bg: "rgba(0,212,170,0.1)",  color: "var(--jade)",          border: "rgba(0,212,170,0.2)",  bar: "var(--jade)"        },
   SELL:  { bg: "rgba(255,71,87,0.1)",  color: "#FF4757",              border: "rgba(255,71,87,0.2)",  bar: "#FF4757"            },
   HOLD:  { bg: "rgba(255,179,71,0.1)", color: "#FFB347",              border: "rgba(255,179,71,0.2)", bar: "#FFB347"            },
   WATCH: { bg: "rgba(79,195,247,0.1)", color: "#4FC3F7",              border: "rgba(79,195,247,0.2)", bar: "#4FC3F7"            },
@@ -112,6 +111,7 @@ function AISignalEngine() {
 
 // ── SCREENER ──────────────────────────────────────────────────────────────────
 function Screener() {
+  const live = useLiveData();
   const [ran, setRan] = useState(false);
   const [running, setRunning] = useState(false);
 

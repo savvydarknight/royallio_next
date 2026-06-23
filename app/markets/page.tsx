@@ -29,11 +29,6 @@ const HEATMAP = [
   { n:"NPN",   v:"R3142", p:"+2.1%", h:2  },
   { n:"META",  v:"$478",  p:"+1.8%", h:2  },
   { n:"AMZN",  v:"$178",  p:"-0.3%", h:0  },
-];
-
-export default function MarketsPage() {
-  const live = useLiveData();
-  const [tab, setTab] = useState("africa");
   { n:"JNJ",   v:"$152",  p:"-0.8%", h:-1 },
   { n:"SAP",   v:"€187",  p:"+1.0%", h:1  },
   { n:"XOM",   v:"$115",  p:"-0.5%", h:-1 },
@@ -53,6 +48,7 @@ const heatColor = (h: number) => {
 
   // ── TOP MOVERS TAB ────────────────────────────────────────────────────────────
 function TopMoversTab() {
+  const live = useLiveData();
   return (
     <div>
       <h2 style={{ ...s.display, fontSize: "1.4rem", fontWeight: 700, letterSpacing: "-0.02em", margin: "48px 0 20px" }}>Top Movers — Africa Today</h2>
@@ -91,6 +87,7 @@ function TopMoversTab() {
 
 // ── CRYPTO TAB ────────────────────────────────────────────────────────────────
 function CryptoTab() {
+  const live = useLiveData();
   return (
     <div>
       {/* Hero cards */}
@@ -187,6 +184,7 @@ function TD({ children, mono, up, down, dim, center }: { children: React.ReactNo
 
 // ── AFRICA TAB ────────────────────────────────────────────────────────────────
 function AfricaTab({ query }: { query: string }) {
+  const live = useLiveData();
   const filtered = live.africanMarkets.filter(m =>
     !query || [m.exch, m.name, m.city, m.country].some(f => f.toLowerCase().includes(query.toLowerCase()))
   );
@@ -265,6 +263,7 @@ function AfricaTab({ query }: { query: string }) {
 
 // ── GLOBAL TAB ────────────────────────────────────────────────────────────────
 function GlobalTab() {
+  const live = useLiveData();
   return (
     <DataTable label="Global market indices">
       <thead>
@@ -295,6 +294,7 @@ function GlobalTab() {
 
 // ── CRYPTO TAB ────────────────────────────────────────────────────────────────
 function ForexTab() {
+  const live = useLiveData();
   const [cat, setCat] = useState("all");
   const CATS = [["all","All"],["major","Majors"],["african","African FX"],["commodity","Commodities"]];
   const filtered = cat === "all" ? live.forex : live.forex.filter(p => p.cat === cat);
@@ -399,6 +399,8 @@ function SectorsTab() {
 
 // ── PAGE ──────────────────────────────────────────────────────────────────────
 export default function MarketsPage() {
+  const live = useLiveData();
+  const [tab, setTab] = useState("africa");
   const [activeTab, setActiveTab] = useState("africa");
   const [query, setQuery] = useState("");
 

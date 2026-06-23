@@ -11,22 +11,19 @@ const s = {
   display: { fontFamily: "var(--font-clash)" }   as React.CSSProperties,
 };
 
-const CATEGORIES = [
-  { id: "all", label: "All", icon: "📰" },
-  { id: "markets", label: "Markets", icon: "📈" },
-  { id: "tech", label: "Tech & AI", icon: "⚡" },
-  { id: "macro", label: "Macro", icon: "🌍" },
-];
+const CATS = ["All", "Markets", "Economy", "Monetary Policy", "Fintech", "Commodities"];
 
-const REGIONS = [
-  { id: "africa", label: "Africa", flag: "🌍" },
-  { id: "global", label: "Global", flag: "🌐" },
-];
+const REGIONS = ["All Regions", "Pan-Africa", "East Africa", "West Africa", "Southern Africa", "North Africa", "Global"];
 
-export default function NewsPage() {
-  const live = useLiveData();
-  const [category, setCategory] = useState("all");
-  const [region, setRegion] = useState("africa");
+const TAG_COLORS: Record<string, string> = {
+  NSE: "#00D4AA", JSE: "#4FC3F7", NGX: "#A78BFA", EGX: "#FFB347",
+  AfCFTA: "#00FFCC", Fintech: "#FF4757", Gold: "#FFD700", ESX: "#00D4AA",
+};
+
+function NewsThumb({ tag, wide }: { tag: string; wide?: boolean }) {
+  const color = TAG_COLORS[tag] || "#00D4AA";
+  const w = wide ? 600 : 240;
+  const h = wide ? 300 : 160;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} fill="none" style={{ width: "100%", height: "100%", display: "block" }}>
       <rect width={w} height={h} fill={`color-mix(in srgb, ${color} 6%, #04080F)`} />

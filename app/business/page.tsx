@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { COMPANIES } from "@/lib/data";
 import { useLiveData } from "@/lib/useLiveData";
 
 const s = {
   mono:    { fontFamily: "var(--font-mono)" }    as React.CSSProperties,
   display: { fontFamily: "var(--font-clash)" }   as React.CSSProperties,
 };
-
-export default function BusinessPage() {
-  const live = useLiveData();
 
 const SIG_COLORS: Record<string, { bg: string; color: string; border: string }> = {
   BUY:  { bg: "rgba(0,212,170,0.1)",  color: "var(--jade)", border: "rgba(0,212,170,0.2)"  },
