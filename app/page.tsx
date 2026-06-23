@@ -653,7 +653,7 @@ function CTA() {
 }
 
 // ── PAGE ──────────────────────────────────────────────────────────────────────
-export default function HomePage() {
+function AfricanMarkets() {
   const live = useLiveData();
   return (
     <>
