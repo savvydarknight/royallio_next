@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
+import { Flag } from "@/components/ui/Flag";
 import { SparklineSVG } from "@/components/ui/Sparkline";
 import { RadarIcon, BrainIcon, ChartIcon, BoltIcon, WarningIcon, CheckIcon } from "@/components/ui/Icons";
 import { AI_SIGNALS } from "@/lib/data";
@@ -172,7 +173,7 @@ function Screener() {
                       <tr key={stock.sym} style={{ cursor: "pointer", transition: "background 0.12s" }}
                         onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"}
                         onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
-                        <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", fontSize: "1rem", textAlign: "center" }}>{stock.flag}</td>
+                        <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", textAlign: "center" }}><Flag code={stock.flag} /></td>
                         <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", ...s.mono, fontWeight: 700, fontSize: "0.84rem" }}>{stock.sym}</td>
                         <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", fontWeight: 600, fontSize: "0.84rem" }}>{stock.name}</td>
                         <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", ...s.mono, fontSize: "0.82rem" }}>{stock.price}</td>

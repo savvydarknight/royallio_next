@@ -18,6 +18,15 @@ const COUNTRY_COLORS: Record<string, { bg: string; fg: string }> = {
   SN: { bg: "#00853F", fg: "#EDE8DC" }, // Senegal
   ET: { bg: "#078930", fg: "#EDE8DC" }, // Ethiopia
   TZ: { bg: "#1EB53A", fg: "#04080F" }, // Tanzania
+  CI: { bg: "#FF8200", fg: "#04080F" }, // Côte d'Ivoire
+  UG: { bg: "#FCDC04", fg: "#04080F" }, // Uganda
+  ZW: { bg: "#FFD200", fg: "#04080F" }, // Zimbabwe
+  BW: { bg: "#75AADB", fg: "#04080F" }, // Botswana
+  ZM: { bg: "#198A00", fg: "#EDE8DC" }, // Zambia
+  CH: { bg: "#D52B1E", fg: "#EDE8DC" }, // Switzerland
+  FR: { bg: "#0055A4", fg: "#EDE8DC" }, // France
+  HK: { bg: "#DE2910", fg: "#EDE8DC" }, // Hong Kong
+  IN: { bg: "#FF9933", fg: "#04080F" }, // India
 };
 
 const DEFAULT_COLOR = { bg: "var(--ink-5)", fg: "var(--bone-2)" };

@@ -47,16 +47,18 @@ export function useLiveData(): LiveDataState {
     }
 
     try {
-      const [cryptoRes, forexRes, indicesRes] = await Promise.all([
+      const [cryptoRes, forexRes, indicesRes, africaRes] = await Promise.all([
         fetch("/api/live/crypto", { cache: "no-store" }),
         fetch("/api/live/forex", { cache: "no-store" }),
         fetch("/api/live/indices", { cache: "no-store" }),
+        fetch("/api/live/africa", { cache: "no-store" }),
       ]);
 
       let crypto = StaticData.CRYPTO_ASSETS;
       let forex = StaticData.FOREX_PAIRS;
       let indices = StaticData.GLOBAL_MARKETS;
       let stocks = StaticData.TOP_STOCKS;
+      let africanMarkets = StaticData.AFRICAN_MARKETS;
       let error: string | undefined;
 
       // Parse crypto
@@ -145,12 +147,37 @@ export function useLiveData(): LiveDataState {
         }
       }
 
+      // Parse African indices (only JSE/EGX/Kenya have a real free feed)
+      if (africaRes.ok) {
+        try {
+          const data = await africaRes.json();
+          if (data.updates) {
+            africanMarkets = StaticData.AFRICAN_MARKETS.map((m) => {
+              const u = data.updates[m.id];
+              if (!u) return m;
+              return {
+                ...m,
+                val: u.val,
+                chg: u.chg,
+                pct: u.pct,
+                vol: u.vol,
+                up: u.up,
+                status: u.status,
+                live: true,
+              };
+            });
+          }
+        } catch (e) {
+          console.error("Africa parse error:", e);
+        }
+      }
+
       const newState: LiveDataState = {
         crypto,
         forex,
         indices,
         stocks,
-        africanMarkets: StaticData.AFRICAN_MARKETS,
+        africanMarkets,
         loading: false,
         lastUpdate: Date.now(),
         error,

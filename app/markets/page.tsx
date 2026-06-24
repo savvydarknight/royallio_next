@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
+import { Flag } from "@/components/ui/Flag";
 import { SparklineSVG } from "@/components/ui/Sparkline";
 import { GlobeAfricaIcon, GlobeIcon, ForexIcon, ChartIcon } from "@/components/ui/Icons";
 import { SECTORS } from "@/lib/data";
@@ -61,7 +62,7 @@ function TopMoversTab() {
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLElement).style.transform = "none"; }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 10 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-                  <span style={{ fontSize: "1.15rem", flexShrink: 0 }}>{stock.flag}</span>
+                  <Flag code={stock.flag} style={{ flexShrink: 0 }} />
                   <div style={{ minWidth: 0 }}>
                     <div style={{ ...s.display, fontSize: "0.88rem", fontWeight: 700, letterSpacing: "-0.02em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stock.sym}</div>
                     <div style={{ fontSize: "0.7rem", color: "var(--bone-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stock.name}</div>
@@ -204,7 +205,7 @@ function AfricaTab({ query }: { query: string }) {
             <tr key={m.id} style={{ transition: "background 0.12s", cursor: "pointer" }}
               onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"}
               onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
-              <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", fontSize: "1.1rem", textAlign: "center" }}>{m.flag}</td>
+              <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", textAlign: "center" }}><Flag code={m.flag} /></td>
               <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)" }}>
                 <div style={{ fontFamily: "var(--font-clash)", fontWeight: 600, fontSize: "0.84rem" }}>{m.exch}</div>
                 <div style={{ ...s.mono, fontSize: "0.7rem", color: "var(--bone-3)" }}>{m.city}</div>
@@ -223,6 +224,11 @@ function AfricaTab({ query }: { query: string }) {
                 <span style={{ ...s.mono, fontSize: "0.58rem", fontWeight: 600, padding: "2px 7px", borderRadius: 2, background: m.status === "OPEN" ? "rgba(0,212,170,0.1)" : "var(--ink-5)", color: m.status === "OPEN" ? "var(--jade)" : "var(--bone-3)", border: `1px solid ${m.status === "OPEN" ? "rgba(0,212,170,0.2)" : "var(--border)"}` }}>
                   {m.status}
                 </span>
+                {m.live === false && (
+                  <span title="No free live data feed exists for this exchange — values are reference data" style={{ ...s.mono, fontSize: "0.56rem", fontWeight: 600, padding: "2px 6px", borderRadius: 2, marginLeft: 5, color: "var(--bone-3)", border: "1px solid var(--border)" }}>
+                    REF
+                  </span>
+                )}
               </td>
             </tr>
           ))}
@@ -239,7 +245,7 @@ function AfricaTab({ query }: { query: string }) {
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLElement).style.transform = "none"; }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 10 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: "1.15rem" }}>{stock.flag}</span>
+                  <Flag code={stock.flag} />
                   <div>
                     <div style={{ ...s.display, fontSize: "0.88rem", fontWeight: 700, letterSpacing: "-0.02em" }}>{stock.sym}</div>
                     <div style={{ fontSize: "0.7rem", color: "var(--bone-3)" }}>{stock.name}</div>
@@ -275,7 +281,7 @@ function GlobalTab() {
           <tr key={m.id} style={{ cursor: "pointer", transition: "background 0.12s" }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"}
             onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
-            <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", fontSize: "1.1rem", textAlign: "center" }}>{m.flag}</td>
+            <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", textAlign: "center" }}><Flag code={m.flag} /></td>
             <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", ...s.display, fontWeight: 600, fontSize: "0.84rem" }}>{m.name}</td>
             <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", fontSize: "0.82rem", color: "var(--bone-2)" }}>{m.country}</td>
             <td style={{ padding: "12px 18px", borderBottom: "1px solid var(--border)", ...s.mono, fontSize: "0.82rem" }}>{m.val.toLocaleString("en-US", { maximumFractionDigits: 2 })}</td>

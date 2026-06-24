@@ -12,6 +12,7 @@ export interface Market {
   status: "OPEN" | "CLOSED";
   region: "africa" | "americas" | "europe" | "asia";
   up: boolean;
+  live?: boolean; // false = no free live feed exists for this exchange; values are reference/static
 }
 
 export interface Stock {
@@ -91,32 +92,32 @@ export interface Company {
 
 // ─── AFRICAN MARKETS ────────────────────────────────────────────────
 export const AFRICAN_MARKETS: Market[] = [
-  { id:"NSE",  flag:"🇰🇪", exch:"NSE",  name:"Nairobi Securities Exchange",  city:"Nairobi",       country:"Kenya",         val:1842.34,  chg:12.22,  pct:0.67,  vol:"234M",  status:"OPEN",   region:"africa", up:true  },
-  { id:"JSE",  flag:"🇿🇦", exch:"JSE",  name:"Johannesburg Stock Exchange",   city:"Johannesburg",  country:"South Africa",  val:78432.50, chg:332.50, pct:0.43,  vol:"1.2B",  status:"OPEN",   region:"africa", up:true  },
-  { id:"EGX",  flag:"🇪🇬", exch:"EGX",  name:"Egyptian Exchange",             city:"Cairo",         country:"Egypt",         val:24817.60, chg:167.60, pct:0.68,  vol:"345M",  status:"OPEN",   region:"africa", up:true  },
-  { id:"NGX",  flag:"🇳🇬", exch:"NGX",  name:"Nigerian Exchange Group",       city:"Lagos",         country:"Nigeria",       val:97234.80, chg:435.80, pct:0.45,  vol:"890M",  status:"OPEN",   region:"africa", up:true  },
-  { id:"GSE",  flag:"🇬🇭", exch:"GSE",  name:"Ghana Stock Exchange",          city:"Accra",         country:"Ghana",         val:3204.18,  chg:-6.82,  pct:-0.21, vol:"12M",   status:"OPEN",   region:"africa", up:false },
-  { id:"BRVM", flag:"🇨🇮", exch:"BRVM", name:"Bourse Régionale des Valeurs",  city:"Abidjan",       country:"Côte d'Ivoire", val:285.42,   chg:1.12,   pct:0.39,  vol:"4M",    status:"OPEN",   region:"africa", up:true  },
-  { id:"BVC",  flag:"🇲🇦", exch:"BVC",  name:"Bourse de Casablanca",          city:"Casablanca",    country:"Morocco",       val:13418.70, chg:-45.30, pct:-0.34, vol:"78M",   status:"OPEN",   region:"africa", up:false },
-  { id:"DSE",  flag:"🇹🇿", exch:"DSE",  name:"Dar es Salaam Stock Exchange",  city:"Dar es Salaam", country:"Tanzania",      val:2148.70,  chg:18.40,  pct:0.86,  vol:"8M",    status:"OPEN",   region:"africa", up:true  },
-  { id:"USE",  flag:"🇺🇬", exch:"USE",  name:"Uganda Securities Exchange",    city:"Kampala",       country:"Uganda",        val:3820.10,  chg:24.60,  pct:0.65,  vol:"6M",    status:"OPEN",   region:"africa", up:true  },
-  { id:"ZSE",  flag:"🇿🇼", exch:"ZSE",  name:"Zimbabwe Stock Exchange",       city:"Harare",        country:"Zimbabwe",      val:412820,   chg:2840,   pct:0.69,  vol:"1.2B",  status:"OPEN",   region:"africa", up:true  },
-  { id:"BSE",  flag:"🇧🇼", exch:"BSE",  name:"Botswana Stock Exchange",       city:"Gaborone",      country:"Botswana",      val:9840.20,  chg:-34.20, pct:-0.35, vol:"15M",   status:"CLOSED", region:"africa", up:false },
-  { id:"LuSE", flag:"🇿🇲", exch:"LuSE", name:"Lusaka Securities Exchange",    city:"Lusaka",        country:"Zambia",        val:8204.50,  chg:62.10,  pct:0.76,  vol:"9M",    status:"CLOSED", region:"africa", up:true  },
+  { id:"NSE",  flag:"KE", exch:"NSE",  name:"Nairobi Securities Exchange",  city:"Nairobi",       country:"Kenya",         val:1842.34,  chg:12.22,  pct:0.67,  vol:"234M",  status:"OPEN",   region:"africa", up:true  },
+  { id:"JSE",  flag:"ZA", exch:"JSE",  name:"Johannesburg Stock Exchange",   city:"Johannesburg",  country:"South Africa",  val:78432.50, chg:332.50, pct:0.43,  vol:"1.2B",  status:"OPEN",   region:"africa", up:true  },
+  { id:"EGX",  flag:"EG", exch:"EGX",  name:"Egyptian Exchange",             city:"Cairo",         country:"Egypt",         val:24817.60, chg:167.60, pct:0.68,  vol:"345M",  status:"OPEN",   region:"africa", up:true  },
+  { id:"NGX",  flag:"NG", exch:"NGX",  name:"Nigerian Exchange Group",       city:"Lagos",         country:"Nigeria",       val:97234.80, chg:435.80, pct:0.45,  vol:"890M",  status:"OPEN",   region:"africa", up:true, live:false  },
+  { id:"GSE",  flag:"GH", exch:"GSE",  name:"Ghana Stock Exchange",          city:"Accra",         country:"Ghana",         val:3204.18,  chg:-6.82,  pct:-0.21, vol:"12M",   status:"OPEN",   region:"africa", up:false, live:false },
+  { id:"BRVM", flag:"CI", exch:"BRVM", name:"Bourse Régionale des Valeurs",  city:"Abidjan",       country:"Côte d'Ivoire", val:285.42,   chg:1.12,   pct:0.39,  vol:"4M",    status:"OPEN",   region:"africa", up:true, live:false  },
+  { id:"BVC",  flag:"MA", exch:"BVC",  name:"Bourse de Casablanca",          city:"Casablanca",    country:"Morocco",       val:13418.70, chg:-45.30, pct:-0.34, vol:"78M",   status:"OPEN",   region:"africa", up:false, live:false },
+  { id:"DSE",  flag:"TZ", exch:"DSE",  name:"Dar es Salaam Stock Exchange",  city:"Dar es Salaam", country:"Tanzania",      val:2148.70,  chg:18.40,  pct:0.86,  vol:"8M",    status:"OPEN",   region:"africa", up:true, live:false  },
+  { id:"USE",  flag:"UG", exch:"USE",  name:"Uganda Securities Exchange",    city:"Kampala",       country:"Uganda",        val:3820.10,  chg:24.60,  pct:0.65,  vol:"6M",    status:"OPEN",   region:"africa", up:true, live:false  },
+  { id:"ZSE",  flag:"ZW", exch:"ZSE",  name:"Zimbabwe Stock Exchange",       city:"Harare",        country:"Zimbabwe",      val:412820,   chg:2840,   pct:0.69,  vol:"1.2B",  status:"OPEN",   region:"africa", up:true, live:false  },
+  { id:"BSE",  flag:"BW", exch:"BSE",  name:"Botswana Stock Exchange",       city:"Gaborone",      country:"Botswana",      val:9840.20,  chg:-34.20, pct:-0.35, vol:"15M",   status:"CLOSED", region:"africa", up:false, live:false },
+  { id:"LuSE", flag:"ZM", exch:"LuSE", name:"Lusaka Securities Exchange",    city:"Lusaka",        country:"Zambia",        val:8204.50,  chg:62.10,  pct:0.76,  vol:"9M",    status:"CLOSED", region:"africa", up:true  },
 ];
 
 export const GLOBAL_MARKETS: Market[] = [
-  { id:"SP500",  flag:"🇺🇸", exch:"NYSE",     name:"S&P 500",        country:"United States", city:"New York",  val:5248.92,  chg:29.40,   pct:0.56,  vol:"4.2B", status:"OPEN",   region:"americas", up:true  },
-  { id:"NDX",    flag:"🇺🇸", exch:"NASDAQ",   name:"NASDAQ 100",     country:"United States", city:"New York",  val:18742.30, chg:148.00,  pct:0.80,  vol:"6.8B", status:"OPEN",   region:"americas", up:true  },
-  { id:"DOW",    flag:"🇺🇸", exch:"NYSE",     name:"Dow Jones",      country:"United States", city:"New York",  val:38904.00, chg:125.08,  pct:0.32,  vol:"3.1B", status:"OPEN",   region:"americas", up:true  },
-  { id:"FTSE",   flag:"🇬🇧", exch:"LSE",      name:"FTSE 100",       country:"UK",            city:"London",    val:8312.50,  chg:-10.08,  pct:-0.12, vol:"1.4B", status:"OPEN",   region:"europe",   up:false },
-  { id:"DAX",    flag:"🇩🇪", exch:"XETRA",    name:"DAX 40",         country:"Germany",       city:"Frankfurt", val:18426.10, chg:62.40,   pct:0.34,  vol:"2.1B", status:"OPEN",   region:"europe",   up:true  },
-  { id:"CAC",    flag:"🇫🇷", exch:"Euronext", name:"CAC 40",         country:"France",        city:"Paris",     val:8105.20,  chg:34.80,   pct:0.43,  vol:"1.8B", status:"OPEN",   region:"europe",   up:true  },
-  { id:"SMI",    flag:"🇨🇭", exch:"SIX",      name:"Swiss MI",       country:"Switzerland",   city:"Zürich",    val:11824.30, chg:48.20,   pct:0.41,  vol:"0.9B", status:"OPEN",   region:"europe",   up:true  },
-  { id:"NKY",    flag:"🇯🇵", exch:"TSE",      name:"Nikkei 225",     country:"Japan",         city:"Tokyo",     val:38720.00, chg:-264.00, pct:-0.67, vol:"5.4B", status:"CLOSED", region:"asia",     up:false },
-  { id:"SHCOMP", flag:"🇨🇳", exch:"SSE",      name:"Shanghai Comp.", country:"China",         city:"Shanghai",  val:3148.90,  chg:7.20,    pct:0.23,  vol:"9.1B", status:"CLOSED", region:"asia",     up:true  },
-  { id:"SENSEX", flag:"🇮🇳", exch:"BSE",      name:"BSE Sensex",     country:"India",         city:"Mumbai",    val:74205.20, chg:598.60,  pct:0.81,  vol:"4.7B", status:"CLOSED", region:"asia",     up:true  },
-  { id:"HSI",    flag:"🇭🇰", exch:"HKEX",     name:"Hang Seng",      country:"Hong Kong",     city:"Hong Kong", val:18314.50, chg:-88.40,  pct:-0.48, vol:"3.2B", status:"CLOSED", region:"asia",     up:false },
+  { id:"SP500",  flag:"US", exch:"NYSE",     name:"S&P 500",        country:"United States", city:"New York",  val:5248.92,  chg:29.40,   pct:0.56,  vol:"4.2B", status:"OPEN",   region:"americas", up:true  },
+  { id:"NDX",    flag:"US", exch:"NASDAQ",   name:"NASDAQ 100",     country:"United States", city:"New York",  val:18742.30, chg:148.00,  pct:0.80,  vol:"6.8B", status:"OPEN",   region:"americas", up:true  },
+  { id:"DOW",    flag:"US", exch:"NYSE",     name:"Dow Jones",      country:"United States", city:"New York",  val:38904.00, chg:125.08,  pct:0.32,  vol:"3.1B", status:"OPEN",   region:"americas", up:true  },
+  { id:"FTSE",   flag:"GB", exch:"LSE",      name:"FTSE 100",       country:"UK",            city:"London",    val:8312.50,  chg:-10.08,  pct:-0.12, vol:"1.4B", status:"OPEN",   region:"europe",   up:false },
+  { id:"DAX",    flag:"DE", exch:"XETRA",    name:"DAX 40",         country:"Germany",       city:"Frankfurt", val:18426.10, chg:62.40,   pct:0.34,  vol:"2.1B", status:"OPEN",   region:"europe",   up:true  },
+  { id:"CAC",    flag:"FR", exch:"Euronext", name:"CAC 40",         country:"France",        city:"Paris",     val:8105.20,  chg:34.80,   pct:0.43,  vol:"1.8B", status:"OPEN",   region:"europe",   up:true  },
+  { id:"SMI",    flag:"CH", exch:"SIX",      name:"Swiss MI",       country:"Switzerland",   city:"Zürich",    val:11824.30, chg:48.20,   pct:0.41,  vol:"0.9B", status:"OPEN",   region:"europe",   up:true  },
+  { id:"NKY",    flag:"JP", exch:"TSE",      name:"Nikkei 225",     country:"Japan",         city:"Tokyo",     val:38720.00, chg:-264.00, pct:-0.67, vol:"5.4B", status:"CLOSED", region:"asia",     up:false },
+  { id:"SHCOMP", flag:"CN", exch:"SSE",      name:"Shanghai Comp.", country:"China",         city:"Shanghai",  val:3148.90,  chg:7.20,    pct:0.23,  vol:"9.1B", status:"CLOSED", region:"asia",     up:true  },
+  { id:"SENSEX", flag:"IN", exch:"BSE",      name:"BSE Sensex",     country:"India",         city:"Mumbai",    val:74205.20, chg:598.60,  pct:0.81,  vol:"4.7B", status:"CLOSED", region:"asia",     up:true  },
+  { id:"HSI",    flag:"HK", exch:"HKEX",     name:"Hang Seng",      country:"Hong Kong",     city:"Hong Kong", val:18314.50, chg:-88.40,  pct:-0.48, vol:"3.2B", status:"CLOSED", region:"asia",     up:false },
 ];
 
 export const CRYPTO_ASSETS: CryptoAsset[] = [
@@ -147,14 +148,14 @@ export const FOREX_PAIRS: ForexPair[] = [
 ];
 
 export const TOP_STOCKS: Stock[] = [
-  { sym:"SCOM",  name:"Safaricom PLC",          exch:"NSE", flag:"🇰🇪", price:"KES 27.45",  chg:"+1.23",  pct:"+4.69%", up:true,  cap:"KES 1.1T", vol:"124M",  sector:"Telecoms"   },
-  { sym:"NPN",   name:"Naspers Limited",         exch:"JSE", flag:"🇿🇦", price:"ZAR 3,142",  chg:"-18.50", pct:"-0.58%", up:false, cap:"ZAR 1.4T", vol:"2.1M",  sector:"Technology" },
-  { sym:"MTN",   name:"MTN Group Limited",       exch:"JSE", flag:"🇿🇦", price:"ZAR 128.40", chg:"+2.10",  pct:"+1.66%", up:true,  cap:"ZAR 238B", vol:"12.4M", sector:"Telecoms"   },
-  { sym:"KCB",   name:"KCB Group PLC",           exch:"NSE", flag:"🇰🇪", price:"KES 42.80",  chg:"+0.80",  pct:"+1.90%", up:true,  cap:"KES 137B", vol:"18.2M", sector:"Banking"    },
-  { sym:"GTCO",  name:"Guaranty Trust Holding",  exch:"NGX", flag:"🇳🇬", price:"₦45.80",     chg:"-0.56",  pct:"-1.21%", up:false, cap:"₦1.35T",   vol:"89M",   sector:"Banking"    },
-  { sym:"COMI",  name:"Commercial Intl Bank",    exch:"EGX", flag:"🇪🇬", price:"EGP 68.32",  chg:"+0.87",  pct:"+1.29%", up:true,  cap:"EGP 89B",  vol:"6.4M",  sector:"Banking"    },
-  { sym:"AGL",   name:"Anglo American PLC",      exch:"JSE", flag:"🇿🇦", price:"ZAR 452.30", chg:"-3.20",  pct:"-0.70%", up:false, cap:"ZAR 586B", vol:"8.8M",  sector:"Mining"     },
-  { sym:"EABL",  name:"East African Breweries",  exch:"NSE", flag:"🇰🇪", price:"KES 168",    chg:"+3.00",  pct:"+1.82%", up:true,  cap:"KES 133B", vol:"4.2M",  sector:"Consumer"   },
+  { sym:"SCOM",  name:"Safaricom PLC",          exch:"NSE", flag:"KE", price:"KES 27.45",  chg:"+1.23",  pct:"+4.69%", up:true,  cap:"KES 1.1T", vol:"124M",  sector:"Telecoms"   },
+  { sym:"NPN",   name:"Naspers Limited",         exch:"JSE", flag:"ZA", price:"ZAR 3,142",  chg:"-18.50", pct:"-0.58%", up:false, cap:"ZAR 1.4T", vol:"2.1M",  sector:"Technology" },
+  { sym:"MTN",   name:"MTN Group Limited",       exch:"JSE", flag:"ZA", price:"ZAR 128.40", chg:"+2.10",  pct:"+1.66%", up:true,  cap:"ZAR 238B", vol:"12.4M", sector:"Telecoms"   },
+  { sym:"KCB",   name:"KCB Group PLC",           exch:"NSE", flag:"KE", price:"KES 42.80",  chg:"+0.80",  pct:"+1.90%", up:true,  cap:"KES 137B", vol:"18.2M", sector:"Banking"    },
+  { sym:"GTCO",  name:"Guaranty Trust Holding",  exch:"NGX", flag:"NG", price:"₦45.80",     chg:"-0.56",  pct:"-1.21%", up:false, cap:"₦1.35T",   vol:"89M",   sector:"Banking"    },
+  { sym:"COMI",  name:"Commercial Intl Bank",    exch:"EGX", flag:"EG", price:"EGP 68.32",  chg:"+0.87",  pct:"+1.29%", up:true,  cap:"EGP 89B",  vol:"6.4M",  sector:"Banking"    },
+  { sym:"AGL",   name:"Anglo American PLC",      exch:"JSE", flag:"ZA", price:"ZAR 452.30", chg:"-3.20",  pct:"-0.70%", up:false, cap:"ZAR 586B", vol:"8.8M",  sector:"Mining"     },
+  { sym:"EABL",  name:"East African Breweries",  exch:"NSE", flag:"KE", price:"KES 168",    chg:"+3.00",  pct:"+1.82%", up:true,  cap:"KES 133B", vol:"4.2M",  sector:"Consumer"   },
 ];
 
 export const AI_SIGNALS: Signal[] = [
@@ -194,14 +195,14 @@ export const NEWS_ITEMS: NewsItem[] = [
 ];
 
 export const COMPANIES: Company[] = [
-  { flag:"🇰🇪", name:"Safaricom PLC",           sym:"NSE:SCOM", sector:"Telecoms",   cap:"KES 1.1T", rev:"KES 315B", pe:"14.2", div:"5.8%", rating:"BUY",  score:87 },
-  { flag:"🇿🇦", name:"Naspers Limited",          sym:"JSE:NPN",  sector:"Technology", cap:"ZAR 1.4T", rev:"ZAR 892B", pe:"22.8", div:"0.0%", rating:"HOLD", score:62 },
-  { flag:"🇳🇬", name:"Guaranty Trust Holding",   sym:"NGX:GTCO", sector:"Banking",    cap:"₦1.35T",   rev:"₦624B",    pe:"8.4",  div:"6.2%", rating:"HOLD", score:55 },
-  { flag:"🇪🇬", name:"Comm. Intl Bank Egypt",    sym:"EGX:COMI", sector:"Banking",    cap:"EGP 89B",  rev:"EGP 48B",  pe:"11.6", div:"4.1%", rating:"BUY",  score:74 },
-  { flag:"🇿🇦", name:"MTN Group Limited",        sym:"JSE:MTN",  sector:"Telecoms",   cap:"ZAR 238B", rev:"ZAR 842B", pe:"12.3", div:"4.8%", rating:"BUY",  score:81 },
-  { flag:"🇰🇪", name:"KCB Group PLC",            sym:"NSE:KCB",  sector:"Banking",    cap:"KES 137B", rev:"KES 128B", pe:"6.8",  div:"6.4%", rating:"BUY",  score:82 },
-  { flag:"🇿🇦", name:"Anglo American PLC",       sym:"JSE:AGL",  sector:"Mining",     cap:"ZAR 586B", rev:"ZAR 621B", pe:"9.4",  div:"3.2%", rating:"SELL", score:41 },
-  { flag:"🇰🇪", name:"East African Breweries",   sym:"NSE:EABL", sector:"Consumer",   cap:"KES 133B", rev:"KES 98B",  pe:"18.2", div:"3.6%", rating:"BUY",  score:76 },
+  { flag:"KE", name:"Safaricom PLC",           sym:"NSE:SCOM", sector:"Telecoms",   cap:"KES 1.1T", rev:"KES 315B", pe:"14.2", div:"5.8%", rating:"BUY",  score:87 },
+  { flag:"ZA", name:"Naspers Limited",          sym:"JSE:NPN",  sector:"Technology", cap:"ZAR 1.4T", rev:"ZAR 892B", pe:"22.8", div:"0.0%", rating:"HOLD", score:62 },
+  { flag:"NG", name:"Guaranty Trust Holding",   sym:"NGX:GTCO", sector:"Banking",    cap:"₦1.35T",   rev:"₦624B",    pe:"8.4",  div:"6.2%", rating:"HOLD", score:55 },
+  { flag:"EG", name:"Comm. Intl Bank Egypt",    sym:"EGX:COMI", sector:"Banking",    cap:"EGP 89B",  rev:"EGP 48B",  pe:"11.6", div:"4.1%", rating:"BUY",  score:74 },
+  { flag:"ZA", name:"MTN Group Limited",        sym:"JSE:MTN",  sector:"Telecoms",   cap:"ZAR 238B", rev:"ZAR 842B", pe:"12.3", div:"4.8%", rating:"BUY",  score:81 },
+  { flag:"KE", name:"KCB Group PLC",            sym:"NSE:KCB",  sector:"Banking",    cap:"KES 137B", rev:"KES 128B", pe:"6.8",  div:"6.4%", rating:"BUY",  score:82 },
+  { flag:"ZA", name:"Anglo American PLC",       sym:"JSE:AGL",  sector:"Mining",     cap:"ZAR 586B", rev:"ZAR 621B", pe:"9.4",  div:"3.2%", rating:"SELL", score:41 },
+  { flag:"KE", name:"East African Breweries",   sym:"NSE:EABL", sector:"Consumer",   cap:"KES 133B", rev:"KES 98B",  pe:"18.2", div:"3.6%", rating:"BUY",  score:76 },
 ];
 
 export const SECTORS = [

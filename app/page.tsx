@@ -126,14 +126,14 @@ function Hero() {
             <div style={{ display: "flex", alignItems: "center", gap: 12, animation: "fadein 0.8s ease 0.32s both" }}>
               <span style={{ fontSize: "0.78rem", color: "var(--bone-3)" }}>Live on</span>
               <div style={{ display: "flex" }}>
-                {["KE","ZA","NG","EG","GH","GB","US","JP"].map((flag, i) => (
+                {["KE","ZA","NG","EG","GH","GB","US","JP"].map((code, i) => (
                   <span key={i} style={{
-                    width: 26, height: 26, borderRadius: "50%",
+                    width: 26, height: 26, borderRadius: "50%", overflow: "hidden",
                     background: "var(--ink-3)", border: "2px solid var(--ink)",
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: "0.82rem", marginLeft: i === 0 ? 0 : -7, flexShrink: 0,
+                    marginLeft: i === 0 ? 0 : -7, flexShrink: 0,
                   }}>
-                    {flag}
+                    <Flag code={code} size={26} style={{ borderRadius: 0, fontSize: 8 }} />
                   </span>
                 ))}
               </div>
