@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useLiveData } from "@/lib/useLiveData";
+import { Flag } from "@/components/ui/Flag";
+import { CoinIcon } from "@/components/ui/Icons";
 
 interface MarketRow {
   id: string;
@@ -12,12 +14,12 @@ interface MarketRow {
 }
 
 const PANEL_MARKETS: MarketRow[] = [
-  { id: "NSE",  flag: "🇰🇪", name: "NSE 20",      sub: "Nairobi" },
-  { id: "JSE",  flag: "🇿🇦", name: "JSE Top 40",  sub: "Johannesburg" },
-  { id: "EGX",  flag: "🇪🇬", name: "EGX 30",      sub: "Cairo" },
-  { id: "NGX",  flag: "🇳🇬", name: "NGX All",     sub: "Lagos" },
+  { id: "NSE",  flag: "KE", name: "NSE 20",      sub: "Nairobi" },
+  { id: "JSE",  flag: "ZA", name: "JSE Top 40",  sub: "Johannesburg" },
+  { id: "EGX",  flag: "EG", name: "EGX 30",      sub: "Cairo" },
+  { id: "NGX",  flag: "NG", name: "NGX All",     sub: "Lagos" },
   { id: "BTC",  flag: "₿",   name: "Bitcoin",     sub: "BTC/USD" },
-  { id: "GOLD", flag: "🥇",  name: "Gold Spot",   sub: "XAU/USD" },
+  { id: "GOLD", flag: "AU",  name: "Gold Spot",   sub: "XAU/USD" },
 ];
 
 const AI_LINES = [
@@ -131,7 +133,9 @@ export function LivePanel() {
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontSize: "0.85rem", flexShrink: 0,
               }}>
-                {m.flag}
+                {m.id === "BTC" ? <span style={{ fontSize: "0.95rem", color: "var(--amber,#FFB347)", fontWeight: 700 }}>₿</span>
+                  : m.id === "GOLD" ? <CoinIcon size={16} style={{ color: "var(--amber,#FFB347)" }} />
+                  : <Flag code={m.flag} size={22} />}
               </div>
               <div>
                 <div style={{ ...s.display, fontSize: "0.82rem", fontWeight: 600, color: "var(--bone)" }}>{m.name}</div>

@@ -5,26 +5,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { Ticker } from "@/components/ui/Ticker";
+import { GlobeAfricaIcon, GlobeIcon, ForexIcon, RobotIcon, SearchIcon, BriefcaseIcon, ChartIcon } from "@/components/ui/Icons";
 
 const NAV_ITEMS = [
   {
     label: "Markets",
     href: "/markets",
     children: [
-      { icon: "🌍", label: "African Markets",     desc: "NSE, JSE, EGX, NGX, GSE +",    href: "/markets" },
-      { icon: "🌐", label: "Global Markets",       desc: "NYSE, NASDAQ, LSE, TSE +",      href: "/markets#global" },
-      { icon: "₿",  label: "Crypto & Digital",    desc: "BTC, ETH, SOL & 200+",          href: "/markets#crypto" },
-      { icon: "💱", label: "Forex & Commodities", desc: "FX pairs, Gold, Oil, Gas",       href: "/markets#forex" },
+      { icon: GlobeAfricaIcon, label: "African Markets",     desc: "NSE, JSE, EGX, NGX, GSE +",    href: "/markets", symbol: null as string | null },
+      { icon: GlobeIcon, label: "Global Markets",       desc: "NYSE, NASDAQ, LSE, TSE +",      href: "/markets#global", symbol: null as string | null },
+      { icon: null,  label: "Crypto & Digital",    desc: "BTC, ETH, SOL & 200+",          href: "/markets#crypto", symbol: "₿" as string | null },
+      { icon: ForexIcon, label: "Forex & Commodities", desc: "FX pairs, Gold, Oil, Gas",       href: "/markets#forex", symbol: null as string | null },
     ],
   },
   {
     label: "Intelligence",
     href: "/intelligence",
     children: [
-      { icon: "🤖", label: "AI Signal Engine",    desc: "Real-time buy/sell signals",     href: "/intelligence" },
-      { icon: "🔍", label: "Stock Screener",      desc: "Filter 14,000+ securities",      href: "/intelligence#screener" },
-      { icon: "💼", label: "Portfolio Tools",     desc: "Risk, allocation, tracking",     href: "/intelligence#portfolio" },
-      { icon: "📊", label: "Research Hub",        desc: "Reports, analysis, insights",    href: "/intelligence#research" },
+      { icon: RobotIcon, label: "AI Signal Engine",    desc: "Real-time buy/sell signals",     href: "/intelligence", symbol: null as string | null },
+      { icon: SearchIcon, label: "Stock Screener",      desc: "Filter 14,000+ securities",      href: "/intelligence#screener", symbol: null as string | null },
+      { icon: BriefcaseIcon, label: "Portfolio Tools",     desc: "Risk, allocation, tracking",     href: "/intelligence#portfolio", symbol: null as string | null },
+      { icon: ChartIcon, label: "Research Hub",        desc: "Reports, analysis, insights",    href: "/intelligence#research", symbol: null as string | null },
     ],
   },
   { label: "News",     href: "/news" },
@@ -110,8 +111,8 @@ export function Nav() {
                     {item.children.map((child) => (
                       <Link key={child.label} href={child.href} className="flex items-center gap-3 px-3 py-[10px] rounded-[10px] transition-all duration-100 hover:bg-[var(--ink-5)]">
                         <span className="w-8 h-8 rounded-lg flex items-center justify-center text-sm flex-shrink-0"
-                          style={{ background: "var(--ink-4)" }}>
-                          {child.icon}
+                          style={{ background: "var(--ink-4)", color: "var(--jade)" }}>
+                          {child.icon ? <child.icon size={16} /> : child.symbol}
                         </span>
                         <span>
                           <div className="text-sm font-medium" style={{ color: "var(--bone)", fontFamily: "var(--font-clash)" }}>{child.label}</div>

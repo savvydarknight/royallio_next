@@ -3,19 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { LogoMark } from "@/components/ui/Logo";
+import { Flag } from "@/components/ui/Flag";
+import { CheckIcon, PinIcon, MailIcon } from "@/components/ui/Icons";
 
 const MARKET_STATUS = [
-  { flag: "🇰🇪", name: "NSE",   open: true  },
-  { flag: "🇿🇦", name: "JSE",   open: true  },
-  { flag: "🇪🇬", name: "EGX",   open: true  },
-  { flag: "🇳🇬", name: "NGX",   open: true  },
-  { flag: "🇬🇭", name: "GSE",   open: true  },
-  { flag: "🇲🇦", name: "BVC",   open: true  },
-  { flag: "🇬🇧", name: "LSE",   open: true  },
-  { flag: "🇺🇸", name: "NYSE",  open: true  },
-  { flag: "🇯🇵", name: "TSE",   open: false },
-  { flag: "🇩🇪", name: "XETRA", open: true  },
-  { flag: "🇨🇳", name: "SSE",   open: false },
+  { flag: "KE", name: "NSE",   open: true  },
+  { flag: "ZA", name: "JSE",   open: true  },
+  { flag: "EG", name: "EGX",   open: true  },
+  { flag: "NG", name: "NGX",   open: true  },
+  { flag: "GH", name: "GSE",   open: true  },
+  { flag: "MA", name: "BVC",   open: true  },
+  { flag: "GB", name: "LSE",   open: true  },
+  { flag: "US", name: "NYSE",  open: true  },
+  { flag: "JP", name: "TSE",   open: false },
+  { flag: "DE", name: "XETRA", open: true  },
+  { flag: "CN", name: "SSE",   open: false },
 ];
 
 const FOOTER_LINKS = {
@@ -114,7 +116,7 @@ export function Footer() {
                 fontSize: "0.88rem", fontWeight: 700, cursor: subscribed ? "default" : "pointer",
               }}
             >
-              {subscribed ? "✓ Subscribed!" : "Subscribe"}
+              {subscribed ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><CheckIcon size={14} /> Subscribed!</span> : "Subscribe"}
             </button>
           </div>
         </div>
@@ -128,7 +130,7 @@ export function Footer() {
         }}>
           {MARKET_STATUS.map((m) => (
             <div key={m.name} style={{ display: "flex", alignItems: "center", gap: 7, padding: "13px 22px", flexShrink: 0, borderRight: "1px solid var(--border)" }}>
-              <span style={{ fontSize: "0.95rem" }}>{m.flag}</span>
+              <Flag code={m.flag} size={18} />
               <div>
                 <div style={{ ...s.mono, fontSize: "0.68rem", fontWeight: 500, color: "var(--bone)" }}>{m.name}</div>
                 <div style={{ ...s.mono, fontSize: "0.58rem", fontWeight: 600, letterSpacing: "0.06em", color: m.open ? "var(--jade)" : "var(--bone-3)" }}>
@@ -152,11 +154,11 @@ export function Footer() {
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
               {[
-                { icon: "📍", text: "Bahnhofstrasse 10, 8001 Zürich, Switzerland" },
-                { icon: "✉", text: "hello@royallio.com" },
+                { icon: PinIcon, text: "Bahnhofstrasse 10, 8001 Zürich, Switzerland" },
+                { icon: MailIcon, text: "hello@royallio.com" },
               ].map((row) => (
                 <div key={row.text} style={{ display: "flex", alignItems: "flex-start", gap: 7, fontSize: "0.76rem", color: "var(--bone-3)" }}>
-                  <span style={{ color: "var(--jade)", fontSize: "0.7rem", marginTop: 1 }}>{row.icon}</span>
+                  <row.icon size={13} style={{ color: "var(--jade)", marginTop: 1, flexShrink: 0 }} />
                   {row.text}
                 </div>
               ))}

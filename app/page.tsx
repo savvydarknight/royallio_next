@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { LivePanel } from "@/components/ui/LivePanel";
 import { Reveal } from "@/components/ui/Reveal";
+import { Flag } from "@/components/ui/Flag";
+import { GlobeIcon, GlobeAfricaIcon, RobotIcon, BoltIcon, BriefcaseIcon, LockIcon, ChartIcon, StarIcon } from "@/components/ui/Icons";
 import { SparklineSVG } from "@/components/ui/Sparkline";
 import { AI_SIGNALS, NEWS_ITEMS } from "@/lib/data";
 import { useLiveData } from "@/lib/useLiveData";
@@ -124,7 +126,7 @@ function Hero() {
             <div style={{ display: "flex", alignItems: "center", gap: 12, animation: "fadein 0.8s ease 0.32s both" }}>
               <span style={{ fontSize: "0.78rem", color: "var(--bone-3)" }}>Live on</span>
               <div style={{ display: "flex" }}>
-                {["🇰🇪","🇿🇦","🇳🇬","🇪🇬","🇬🇭","🇬🇧","🇺🇸","🇯🇵"].map((flag, i) => (
+                {["KE","ZA","NG","EG","GH","GB","US","JP"].map((flag, i) => (
                   <span key={i} style={{
                     width: 26, height: 26, borderRadius: "50%",
                     background: "var(--ink-3)", border: "2px solid var(--ink)",
@@ -151,19 +153,19 @@ function Hero() {
         <div className="mobile-px" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
           <div style={{ display: "flex", overflowX: "auto", scrollbarWidth: "none" }}>
             {[
-              { icon: "🌍", text: "30+ African & Global Exchanges" },
-              { icon: "🤖", text: "AI-Powered Trade Signals" },
-              { icon: "⚡", text: "Sub-second Data Latency" },
-              { icon: "🌐", text: "EN · FR · SW · AR · PT · HA" },
-              { icon: "💼", text: "Institutional-Grade Analytics" },
-              { icon: "🔒", text: "Swiss Data Security" },
+              { icon: GlobeAfricaIcon, text: "30+ African & Global Exchanges" },
+              { icon: RobotIcon, text: "AI-Powered Trade Signals" },
+              { icon: BoltIcon, text: "Sub-second Data Latency" },
+              { icon: GlobeIcon, text: "EN · FR · SW · AR · PT · HA" },
+              { icon: BriefcaseIcon, text: "Institutional-Grade Analytics" },
+              { icon: LockIcon, text: "Swiss Data Security" },
             ].map((f, i) => (
               <div key={i} style={{
                 display: "flex", alignItems: "center", gap: 9,
                 padding: "16px 28px", flexShrink: 0,
                 borderRight: "1px solid var(--border)",
               }}>
-                <span style={{ fontSize: "0.95rem" }}>{f.icon}</span>
+                <f.icon size={16} style={{ color: "var(--jade)", flexShrink: 0 }} />
                 <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--bone-2)", whiteSpace: "nowrap" }}>{f.text}</span>
               </div>
             ))}
@@ -266,7 +268,7 @@ function AfricanMarkets() {
                 }} className="mc-bar" />
 
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                  <span style={{ fontSize: "1.5rem" }}>{m.flag}</span>
+                  <Flag code={m.flag} size={26} />
                   <span style={{
                     fontFamily: "var(--font-mono)", fontSize: "0.58rem", fontWeight: 600,
                     padding: "2px 7px", borderRadius: 2,
@@ -316,12 +318,12 @@ function AfricanMarkets() {
 
 // ── FEATURES ──────────────────────────────────────────────────────────────────
 const FEATURES = [
-  { icon: "🤖", color: "rgba(0,212,170,0.08)",  border: "rgba(0,212,170,0.15)",  title: "AI Signal Engine",       desc: "Real-time buy/sell/hold signals with confidence scores and full reasoning chains. Trained on African and global market data.", href: "/intelligence"           },
-  { icon: "📊", color: "rgba(79,195,247,0.08)",  border: "rgba(79,195,247,0.15)", title: "Deep Market Analytics",  desc: "Full order book depth, volume analysis, institutional flow tracking, technical indicators across all 30+ exchanges.",   href: "/intelligence#research"  },
-  { icon: "🌐", color: "rgba(255,179,71,0.08)",  border: "rgba(255,179,71,0.15)", title: "Multi-Language Platform",desc: "Available in English, French, Swahili, Arabic, Portuguese, and Hausa. Financial news translated into your language.",    href: "#"                       },
-  { icon: "💼", color: "rgba(0,212,170,0.08)",   border: "rgba(0,212,170,0.15)",  title: "Portfolio Intelligence", desc: "Track performance, manage risk, benchmark against African and global indices — all in one unified dashboard.",          href: "/intelligence#portfolio" },
-  { icon: "⚡", color: "rgba(255,71,87,0.08)",   border: "rgba(255,71,87,0.15)",  title: "Real-Time Everything",   desc: "Sub-second data via WebSocket. Level 2 quotes, tick-by-tick pricing, streaming news from 400+ global sources.",        href: "#"                       },
-  { icon: "🔒", color: "rgba(79,195,247,0.08)",  border: "rgba(79,195,247,0.15)", title: "Enterprise Security",    desc: "Swiss data sovereignty. SOC 2 Type II certified. End-to-end encryption and MFA for institutional clients.",           href: "#"                       },
+  { icon: RobotIcon, color: "rgba(0,212,170,0.08)",  border: "rgba(0,212,170,0.15)",  title: "AI Signal Engine",       desc: "Real-time buy/sell/hold signals with confidence scores and full reasoning chains. Trained on African and global market data.", href: "/intelligence"           },
+  { icon: ChartIcon, color: "rgba(79,195,247,0.08)",  border: "rgba(79,195,247,0.15)", title: "Deep Market Analytics",  desc: "Full order book depth, volume analysis, institutional flow tracking, technical indicators across all 30+ exchanges.",   href: "/intelligence#research"  },
+  { icon: GlobeIcon, color: "rgba(255,179,71,0.08)",  border: "rgba(255,179,71,0.15)", title: "Multi-Language Platform",desc: "Available in English, French, Swahili, Arabic, Portuguese, and Hausa. Financial news translated into your language.",    href: "#"                       },
+  { icon: BriefcaseIcon, color: "rgba(0,212,170,0.08)",   border: "rgba(0,212,170,0.15)",  title: "Portfolio Intelligence", desc: "Track performance, manage risk, benchmark against African and global indices — all in one unified dashboard.",          href: "/intelligence#portfolio" },
+  { icon: BoltIcon, color: "rgba(255,71,87,0.08)",   border: "rgba(255,71,87,0.15)",  title: "Real-Time Everything",   desc: "Sub-second data via WebSocket. Level 2 quotes, tick-by-tick pricing, streaming news from 400+ global sources.",        href: "#"                       },
+  { icon: LockIcon, color: "rgba(79,195,247,0.08)",  border: "rgba(79,195,247,0.15)", title: "Enterprise Security",    desc: "Swiss data sovereignty. SOC 2 Type II certified. End-to-end encryption and MFA for institutional clients.",           href: "#"                       },
 ];
 
 function Features() {
@@ -360,8 +362,8 @@ function Features() {
                   el.style.transform = "none";
                 }}
               >
-                <div style={{ width: 46, height: 46, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem", marginBottom: 18, background: f.color, border: `1px solid ${f.border}` }}>
-                  {f.icon}
+                <div style={{ width: 46, height: 46, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 18, background: f.color, border: `1px solid ${f.border}` }}>
+                  <f.icon size={22} style={{ color: "var(--jade)" }} />
                 </div>
                 <div style={{ fontFamily: "var(--font-clash)", fontSize: "1.02rem", fontWeight: 700, letterSpacing: "-0.02em", marginBottom: 9 }}>{f.title}</div>
                 <p style={{ fontSize: "0.86rem", color: "var(--bone-2)", lineHeight: 1.7 }}>{f.desc}</p>
@@ -580,7 +582,9 @@ function Testimonials() {
                 borderRadius: 16, padding: 26,
                 transition: "border-color 0.2s, transform 0.22s",
               }}>
-                <div style={{ fontSize: "0.78rem", letterSpacing: "3px", color: "var(--jade)", marginBottom: 14 }}>★★★★★</div>
+                <div style={{ display: "flex", gap: 3, color: "var(--jade)", marginBottom: 14 }}>
+                  {Array.from({ length: 5 }).map((_, si) => <StarIcon key={si} size={13} />)}
+                </div>
                 <p style={{ fontSize: "0.93rem", color: "var(--bone)", lineHeight: 1.7, fontStyle: "italic", marginBottom: 18 }}>&ldquo;{t.quote}&rdquo;</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
                   <div style={{

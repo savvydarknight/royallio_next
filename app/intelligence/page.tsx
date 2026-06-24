@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { SparklineSVG } from "@/components/ui/Sparkline";
+import { RadarIcon, BrainIcon, ChartIcon, BoltIcon, WarningIcon, CheckIcon } from "@/components/ui/Icons";
 import { AI_SIGNALS } from "@/lib/data";
 import { useLiveData } from "@/lib/useLiveData";
 
@@ -49,13 +50,13 @@ function AISignalEngine() {
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { icon: "📡", title: "Multi-source ingestion",  desc: "News, filings, social media, order flow, macro data" },
-                  { icon: "🧠", title: "Ensemble ML models",      desc: "LSTM, transformer, and statistical models in concert" },
-                  { icon: "📊", title: "Backtested accuracy",     desc: "68.4% average signal accuracy over 3-year validation" },
-                  { icon: "⚡", title: "Sub-second updates",      desc: "Signals refresh continuously as new data arrives" },
+                  { icon: RadarIcon, title: "Multi-source ingestion",  desc: "News, filings, social media, order flow, macro data" },
+                  { icon: BrainIcon, title: "Ensemble ML models",      desc: "LSTM, transformer, and statistical models in concert" },
+                  { icon: ChartIcon, title: "Backtested accuracy",     desc: "68.4% average signal accuracy over 3-year validation" },
+                  { icon: BoltIcon, title: "Sub-second updates",      desc: "Signals refresh continuously as new data arrives" },
                 ].map(f => (
                   <div key={f.title} style={{ display: "flex", alignItems: "flex-start", gap: 14, padding: 16, background: "var(--ink-2)", border: "1px solid var(--border)", borderRadius: 10 }}>
-                    <span style={{ fontSize: "1.15rem", flexShrink: 0 }}>{f.icon}</span>
+                    <f.icon size={18} style={{ color: "var(--jade)", flexShrink: 0, marginTop: 1 }} />
                     <div>
                       <div style={{ fontSize: "0.88rem", fontWeight: 600, marginBottom: 4 }}>{f.title}</div>
                       <div style={{ fontSize: "0.8rem", color: "var(--bone-2)" }}>{f.desc}</div>
@@ -150,7 +151,7 @@ function Screener() {
                 ...s.display, fontSize: "0.88rem", fontWeight: 700,
                 transition: "all 0.2s",
               }}>
-                {running ? "Scanning…" : ran ? "✓ 847 results" : "Run Screener"}
+                {running ? "Scanning…" : ran ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><CheckIcon size={14} /> 847 results</span> : "Run Screener"}
               </button>
             </div>
             {/* Table */}
@@ -292,7 +293,7 @@ function Portfolio() {
                 </div>
               ))}
               <div style={{ display: "flex", gap: 10, marginTop: 14, padding: 12, background: "rgba(255,179,71,0.06)", border: "1px solid rgba(255,179,71,0.15)", borderRadius: 8 }}>
-                <span style={{ color: "#FFB347", flexShrink: 0, fontSize: "0.9rem" }}>⚠</span>
+                <WarningIcon size={16} style={{ color: "#FFB347", flexShrink: 0, marginTop: 1 }} />
                 <div>
                   <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#FFB347", marginBottom: 3 }}>Concentration Warning</div>
                   <div style={{ fontSize: "0.74rem", color: "var(--bone-2)" }}>Africa exposure at 68% — above recommended 60% for your risk profile.</div>

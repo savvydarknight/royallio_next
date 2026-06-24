@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { Flag } from "@/components/ui/Flag";
 import { COMPANIES } from "@/lib/data";
 import { useLiveData } from "@/lib/useLiveData";
 
@@ -36,11 +37,11 @@ const EARNINGS = [
 ];
 
 const MA_DEALS = [
-  { flag: "🇨🇩", cos: "KCB Group → TMB Congo",             val: "$60M",    type: "Acquisition", status: "completed" },
-  { flag: "🇳🇬", cos: "Access Bank → Std. Chartered Africa",val: "TBC",     type: "Merger",      status: "pending"   },
-  { flag: "🇸🇳", cos: "Wave Mobile Money → BRVM Listing",   val: "$250M",   type: "IPO",         status: "filed"     },
-  { flag: "🇰🇪", cos: "Equity Group → Capital Raise",       val: "KES 10B", type: "Rights Issue", status: "live"     },
-  { flag: "🇿🇦", cos: "Anglo American → Platinum Division", val: "$3.8B",   type: "Divestiture", status: "confirmed" },
+  { flag: "CD", cos: "KCB Group → TMB Congo",             val: "$60M",    type: "Acquisition", status: "completed" },
+  { flag: "NG", cos: "Access Bank → Std. Chartered Africa",val: "TBC",     type: "Merger",      status: "pending"   },
+  { flag: "SN", cos: "Wave Mobile Money → BRVM Listing",   val: "$250M",   type: "IPO",         status: "filed"     },
+  { flag: "KE", cos: "Equity Group → Capital Raise",       val: "KES 10B", type: "Rights Issue", status: "live"     },
+  { flag: "ZA", cos: "Anglo American → Platinum Division", val: "$3.8B",   type: "Divestiture", status: "confirmed" },
 ];
 
 const MA_STATUS_STYLES: Record<string, { bg: string; color: string }> = {
@@ -52,14 +53,14 @@ const MA_STATUS_STYLES: Record<string, { bg: string; color: string }> = {
 };
 
 const ECONOMY = [
-  { flag: "🇳🇬", country: "Nigeria",      gdp: "$477B", growth: "+3.2%", pc: "$2,180", up: true  },
-  { flag: "🇿🇦", country: "South Africa", gdp: "$399B", growth: "+1.1%", pc: "$6,690", up: true  },
-  { flag: "🇪🇬", country: "Egypt",        gdp: "$396B", growth: "+3.8%", pc: "$3,510", up: true  },
-  { flag: "🇪🇹", country: "Ethiopia",     gdp: "$164B", growth: "+7.2%", pc: "$1,340", up: true  },
-  { flag: "🇰🇪", country: "Kenya",        gdp: "$118B", growth: "+5.1%", pc: "$2,200", up: true  },
-  { flag: "🇹🇿", country: "Tanzania",     gdp: "$85B",  growth: "+5.2%", pc: "$1,290", up: true  },
-  { flag: "🇲🇦", country: "Morocco",      gdp: "$142B", growth: "+3.4%", pc: "$3,810", up: true  },
-  { flag: "🇬🇭", country: "Ghana",        gdp: "$76B",  growth: "+2.9%", pc: "$2,280", up: true  },
+  { flag: "NG", country: "Nigeria",      gdp: "$477B", growth: "+3.2%", pc: "$2,180", up: true  },
+  { flag: "ZA", country: "South Africa", gdp: "$399B", growth: "+1.1%", pc: "$6,690", up: true  },
+  { flag: "EG", country: "Egypt",        gdp: "$396B", growth: "+3.8%", pc: "$3,510", up: true  },
+  { flag: "ET", country: "Ethiopia",     gdp: "$164B", growth: "+7.2%", pc: "$1,340", up: true  },
+  { flag: "KE", country: "Kenya",        gdp: "$118B", growth: "+5.1%", pc: "$2,200", up: true  },
+  { flag: "TZ", country: "Tanzania",     gdp: "$85B",  growth: "+5.2%", pc: "$1,290", up: true  },
+  { flag: "MA", country: "Morocco",      gdp: "$142B", growth: "+3.4%", pc: "$3,810", up: true  },
+  { flag: "GH", country: "Ghana",        gdp: "$76B",  growth: "+2.9%", pc: "$2,280", up: true  },
 ];
 
 const SECTOR_FILTERS = ["All Sectors","Banking","Telecoms","Technology","Mining","Consumer","Agriculture"];
@@ -165,7 +166,7 @@ export default function BusinessPage() {
                         <tr key={co.sym} style={{ cursor: "pointer", transition: "background 0.12s" }}
                           onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"}
                           onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
-                          <td style={{ padding: "13px 18px", borderBottom: "1px solid var(--border)", fontSize: "1.05rem", textAlign: "center" }}>{co.flag}</td>
+                          <td style={{ padding: "13px 18px", borderBottom: "1px solid var(--border)", textAlign: "center" }}><Flag code={co.flag} /></td>
                           <td style={{ padding: "13px 18px", borderBottom: "1px solid var(--border)", fontWeight: 600, fontSize: "0.86rem" }}>{co.name}</td>
                           <td style={{ padding: "13px 18px", borderBottom: "1px solid var(--border)", ...s.mono, fontSize: "0.78rem", color: "var(--bone-3)" }}>{co.sym}</td>
                           <td style={{ padding: "13px 18px", borderBottom: "1px solid var(--border)" }}>
@@ -222,7 +223,7 @@ export default function BusinessPage() {
                 const st = MA_STATUS_STYLES[deal.status];
                 return (
                   <div key={deal.cos} style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 0", borderBottom: "1px solid var(--border)" }}>
-                    <span style={{ fontSize: "1.1rem", flexShrink: 0 }}>{deal.flag}</span>
+                    <Flag code={deal.flag} style={{ flexShrink: 0 }} />
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: "0.84rem", fontWeight: 600, marginBottom: 4 }}>{deal.cos}</div>
                       <div style={{ display: "flex", gap: 10 }}>
@@ -259,7 +260,7 @@ export default function BusinessPage() {
                   onMouseEnter={el => { (el.currentTarget as HTMLElement).style.borderColor = "rgba(0,212,170,0.25)"; (el.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
                   onMouseLeave={el => { (el.currentTarget as HTMLElement).style.borderColor = "var(--border)"; (el.currentTarget as HTMLElement).style.transform = "none"; }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                    <span style={{ fontSize: "1.4rem" }}>{e.flag}</span>
+                    <Flag code={e.flag} size={26} />
                     <span style={{ ...s.mono, fontSize: "0.82rem", fontWeight: 700, color: e.up ? "var(--jade)" : "#FF4757" }}>{e.growth}</span>
                   </div>
                   <div style={{ fontWeight: 600, fontSize: "0.88rem", marginBottom: 6 }}>{e.country}</div>

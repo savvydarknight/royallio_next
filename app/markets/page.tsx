@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { SparklineSVG } from "@/components/ui/Sparkline";
+import { GlobeAfricaIcon, GlobeIcon, ForexIcon, ChartIcon } from "@/components/ui/Icons";
 import { SECTORS } from "@/lib/data";
 import { useLiveData } from "@/lib/useLiveData";
 
@@ -13,11 +14,11 @@ const s = {
 };
 
 const TABS = [
-  { id: "africa",  label: "🌍 Africa"   },
-  { id: "global",  label: "🌐 Global"   },
-  { id: "crypto",  label: "₿ Crypto"   },
-  { id: "forex",   label: "💱 Forex"    },
-  { id: "sectors", label: "📊 Sectors"  },
+  { id: "africa",  icon: GlobeAfricaIcon as typeof GlobeAfricaIcon | null, symbol: null as string | null, label: "Africa"   },
+  { id: "global",  icon: GlobeIcon as typeof GlobeAfricaIcon | null, symbol: null as string | null, label: "Global"   },
+  { id: "crypto",  icon: null as typeof GlobeAfricaIcon | null, symbol: "₿" as string | null, label: "Crypto"   },
+  { id: "forex",   icon: ForexIcon as typeof GlobeAfricaIcon | null, symbol: null as string | null, label: "Forex"    },
+  { id: "sectors", icon: ChartIcon as typeof GlobeAfricaIcon | null, symbol: null as string | null, label: "Sectors"  },
 ];
 
 const HEATMAP = [
@@ -380,7 +381,7 @@ function SectorsTab() {
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.opacity = "0.8"}
             onMouseLeave={e => (e.currentTarget as HTMLElement).style.opacity = "1"}>
             <div style={{ ...s.mono, fontSize: "0.74rem", fontWeight: 700, marginBottom: 3 }}>{c.n}</div>
-            <div style={{ ...s.mono, fontSize: "0.65rem", color: "rgba(255,255,255,0.5)" }}>{c.v}</div>
+            <div style={{ ...s.mono, fontSize: "0.65rem", color: "var(--bone-3)" }}>{c.v}</div>
             <div style={{ ...s.mono, fontSize: "0.78rem", fontWeight: 700, marginTop: 4, color: c.h >= 0 ? "var(--jade)" : "var(--crimson,#FF4757)" }}>{c.p}</div>
           </div>
         ))}
@@ -445,11 +446,13 @@ export default function MarketsPage() {
                 {TABS.map(tab => (
                   <button key={tab.id} onClick={() => setActiveTab(tab.id)} style={{
                     padding: "9px 22px", borderRadius: 9, border: "none", cursor: "pointer",
+                    display: "inline-flex", alignItems: "center", gap: 7,
                     ...s.display, fontSize: "0.84rem", fontWeight: activeTab === tab.id ? 700 : 500,
                     background: activeTab === tab.id ? "var(--jade)" : "transparent",
                     color: activeTab === tab.id ? "#03100A" : "var(--bone-2)",
                     transition: "all 0.18s", whiteSpace: "nowrap",
                   }}>
+                    {tab.icon ? <tab.icon size={15} /> : <span style={{ fontWeight: 700 }}>{tab.symbol}</span>}
                     {tab.label}
                   </button>
                 ))}
